@@ -1,0 +1,3450 @@
+[
+  {
+    "phase": "Prepare",
+    "file": "01_Project_Management_Plan.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\01_Project_Management_Plan.xlsx",
+    "sheets": [
+      {
+        "name": "Gouvernance",
+        "hidden": false,
+        "columns": [
+          "Instance",
+          "Rôle",
+          "Fréquence réunion",
+          "Participants",
+          "Objet"
+        ],
+        "sample_data": [
+          {
+            "Instance": "Comité de Pilotage (COPIL)",
+            "Rôle": "Décision stratégique",
+            "Fréquence réunion": "Mensuelle",
+            "Participants": "Direction Coficab, Direction Inetum, Chef de Projet",
+            "Objet": "Suivi avancement global, arbitrages budgétaires"
+          },
+          {
+            "Instance": "Comité de Projet (COPROJ)",
+            "Rôle": "Pilotage opérationnel",
+            "Fréquence réunion": "Hebdomadaire",
+            "Participants": "Chef de Projet, PMO, Leads modules",
+            "Objet": "Suivi planning, risques, actions"
+          },
+          {
+            "Instance": "Réunion PMO",
+            "Rôle": "Coordination transverse",
+            "Fréquence réunion": "Hebdomadaire",
+            "Participants": "M. Wathek, Nizar B.",
+            "Objet": "Mise à jour registres, reporting"
+          },
+          {
+            "Instance": "Daily Stand-up Équipe",
+            "Rôle": "Suivi opérationnel quotidien",
+            "Fréquence réunion": "Quotidienne",
+            "Participants": "Consultants fonctionnels, Développeurs",
+            "Objet": "Point d'avancement, blocages"
+          },
+          {
+            "Instance": "Comité Qualité",
+            "Rôle": "Contrôle qualité livrables",
+            "Fréquence réunion": "Bi-mensuelle",
+            "Participants": "Nizar B., Responsable Qualité Coficab",
+            "Objet": "Revue des livrables, non-conformités"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "RACI",
+        "hidden": false,
+        "columns": [
+          "Activité/Livrable",
+          "R",
+          "A",
+          "C",
+          "I",
+          "Phase"
+        ],
+        "sample_data": [
+          {
+            "Activité/Livrable": "Rédaction Project Management Plan",
+            "R": "M. Wathek",
+            "A": "Nizar B.",
+            "C": "Chef de Projet Coficab",
+            "I": "COPIL",
+            "Phase": "Prepare"
+          },
+          {
+            "Activité/Livrable": "Validation Macro-planning",
+            "R": "Nizar B.",
+            "A": "Chef de Projet Coficab",
+            "C": "Leads modules",
+            "I": "COPROJ",
+            "Phase": "Prepare"
+          },
+          {
+            "Activité/Livrable": "Animation Workshops Fit-Gap",
+            "R": "C. Ben Ali / Y. Karray",
+            "A": "Nizar B.",
+            "C": "Key Users Coficab",
+            "I": "PMO",
+            "Phase": "Explore"
+          },
+          {
+            "Activité/Livrable": "Suivi WRICEF Register",
+            "R": "M. Wathek",
+            "A": "Nizar B.",
+            "C": "S. Trabelsi",
+            "I": "COPROJ",
+            "Phase": "Explore/Realize"
+          },
+          {
+            "Activité/Livrable": "Recette UAT",
+            "R": "Key Users Coficab",
+            "A": "Chef de Projet Coficab",
+            "C": "Consultants fonctionnels",
+            "I": "COPIL",
+            "Phase": "Deploy"
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "Staffing",
+        "hidden": false,
+        "columns": [
+          "Nom",
+          "Rôle",
+          "Module",
+          "% Allocation",
+          "Date début",
+          "Date fin"
+        ],
+        "sample_data": [
+          {
+            "Nom": "Nizar B.",
+            "Rôle": "Chef de Projet / PM",
+            "Module": "Transverse",
+            "% Allocation": 100,
+            "Date début": "01/09/2025",
+            "Date fin": "29/04/2026"
+          },
+          {
+            "Nom": "M. Wathek",
+            "Rôle": "PMO",
+            "Module": "Transverse",
+            "% Allocation": 100,
+            "Date début": "01/09/2025",
+            "Date fin": "29/04/2026"
+          },
+          {
+            "Nom": "C. Ben Ali",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "MM",
+            "% Allocation": 100,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          },
+          {
+            "Nom": "Y. Karray",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "SD",
+            "% Allocation": 80,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          },
+          {
+            "Nom": "S. Trabelsi",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "FI/CO",
+            "% Allocation": 100,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          }
+        ],
+        "row_count": 7
+      },
+      {
+        "name": "Communication",
+        "hidden": false,
+        "columns": [
+          "Type comm.",
+          "Fréquence",
+          "Émetteur",
+          "Destinataires",
+          "Canal"
+        ],
+        "sample_data": [
+          {
+            "Type comm.": "Compte-rendu COPIL",
+            "Fréquence": "Mensuelle",
+            "Émetteur": "Nizar B.",
+            "Destinataires": "Direction Coficab / Inetum",
+            "Canal": "Email + SharePoint"
+          },
+          {
+            "Type comm.": "Rapport d'avancement PMO",
+            "Fréquence": "Hebdomadaire",
+            "Émetteur": "M. Wathek",
+            "Destinataires": "COPROJ",
+            "Canal": "Teams + Email"
+          },
+          {
+            "Type comm.": "Notification alerte risque/retard",
+            "Fréquence": "Temps réel",
+            "Émetteur": "PMO Toolkit (automatique)",
+            "Destinataires": "Leads modules concernés",
+            "Canal": "Email / Teams"
+          },
+          {
+            "Type comm.": "Newsletter projet",
+            "Fréquence": "Mensuelle",
+            "Émetteur": "PMO",
+            "Destinataires": "Ensemble des collaborateurs Coficab",
+            "Canal": "Email"
+          },
+          {
+            "Type comm.": "Support session recordings",
+            "Fréquence": "Hebdomadaire (lundi)",
+            "Émetteur": "M. Wathek",
+            "Destinataires": "Équipe projet",
+            "Canal": "SharePoint"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Contacts",
+        "hidden": false,
+        "columns": [
+          "Nom",
+          "Société",
+          "Rôle",
+          "Email",
+          "Téléphone"
+        ],
+        "sample_data": [
+          {
+            "Nom": "Nizar B.",
+            "Société": "Inetum",
+            "Rôle": "Chef de Projet",
+            "Email": "nizar.b@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "M. Wathek",
+            "Société": "Inetum",
+            "Rôle": "PMO Intern",
+            "Email": "wathek@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "C. Ben Ali",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP MM",
+            "Email": "c.benali@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "Y. Karray",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP SD",
+            "Email": "y.karray@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "S. Trabelsi",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP FI/CO",
+            "Email": "s.trabelsi@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          }
+        ],
+        "row_count": 6
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "02_Master_Project_Plan.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\02_Master_Project_Plan.xlsx",
+    "sheets": [
+      {
+        "name": "Macro-planning",
+        "hidden": false,
+        "columns": [
+          "Tâche/Jalon",
+          "Phase",
+          "Date début",
+          "Date fin",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Tâche/Jalon": "Kick-off projet",
+            "Phase": "Prepare",
+            "Date début": "01/09/2025",
+            "Date fin": "03/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Tâche/Jalon": "Rédaction PMP",
+            "Phase": "Prepare",
+            "Date début": "03/09/2025",
+            "Date fin": "13/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Tâche/Jalon": "Validation Macro-planning",
+            "Phase": "Prepare",
+            "Date début": "11/09/2025",
+            "Date fin": "16/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Tâche/Jalon": "Fin phase Prepare (jalon)",
+            "Phase": "Prepare",
+            "Date début": "16/09/2025",
+            "Date fin": "16/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Tâche/Jalon": "Workshops Fit-Gap",
+            "Phase": "Explore",
+            "Date début": "17/09/2025",
+            "Date fin": "15/11/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 13
+      },
+      {
+        "name": "Plan de charge",
+        "hidden": false,
+        "columns": [
+          "Ressource",
+          "Module",
+          "Charge planifiée (j/h)",
+          "Charge réelle (j/h)"
+        ],
+        "sample_data": [
+          {
+            "Ressource": "C. Ben Ali",
+            "Module": "MM",
+            "Charge planifiée (j/h)": 120,
+            "Charge réelle (j/h)": 45
+          },
+          {
+            "Ressource": "Y. Karray",
+            "Module": "SD",
+            "Charge planifiée (j/h)": 100,
+            "Charge réelle (j/h)": 38
+          },
+          {
+            "Ressource": "S. Trabelsi",
+            "Module": "FI/CO",
+            "Charge planifiée (j/h)": 130,
+            "Charge réelle (j/h)": 50
+          },
+          {
+            "Ressource": "H. Ammar",
+            "Module": "PP/DS (ePPDS)",
+            "Charge planifiée (j/h)": 90,
+            "Charge réelle (j/h)": 20
+          },
+          {
+            "Ressource": "R. Jendoubi",
+            "Module": "Data Migration",
+            "Charge planifiée (j/h)": 80,
+            "Charge réelle (j/h)": 15
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "Planning ressources",
+        "hidden": false,
+        "columns": [
+          "Nom",
+          "Rôle",
+          "Disponibilité",
+          "Congés",
+          "Déplacements"
+        ],
+        "sample_data": [
+          {
+            "Nom": "C. Ben Ali",
+            "Rôle": "Consultant MM",
+            "Disponibilité": "100%",
+            "Congés": "Aucun",
+            "Déplacements": "Site Coficab - 2j/semaine"
+          },
+          {
+            "Nom": "Y. Karray",
+            "Rôle": "Consultant SD",
+            "Disponibilité": "80%",
+            "Congés": "30/12/2025 - 04/01/2026",
+            "Déplacements": "Site Coficab - 1j/semaine"
+          },
+          {
+            "Nom": "S. Trabelsi",
+            "Rôle": "Consultant FI/CO",
+            "Disponibilité": "100%",
+            "Congés": "Aucun",
+            "Déplacements": "Remote"
+          },
+          {
+            "Nom": "H. Ammar",
+            "Rôle": "Développeur ABAP",
+            "Disponibilité": "60%",
+            "Congés": "Aucun",
+            "Déplacements": "Remote"
+          },
+          {
+            "Nom": "M. Wathek",
+            "Rôle": "PMO Intern",
+            "Disponibilité": "100%",
+            "Congés": "Aucun",
+            "Déplacements": "Site Coficab - permanent"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Kick-off",
+        "hidden": false,
+        "columns": [
+          "Action",
+          "Responsable",
+          "Date",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Action": "Envoi invitation réunion kick-off",
+            "Responsable": "M. Wathek",
+            "Date": "29/08/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Action": "Préparation support de présentation",
+            "Responsable": "M. Wathek",
+            "Date": "30/08/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Action": "Validation périmètre projet",
+            "Responsable": "Nizar B.",
+            "Date": "01/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Action": "Présentation gouvernance & planning",
+            "Responsable": "Nizar B.",
+            "Date": "01/09/2025",
+            "Statut": "Terminé"
+          },
+          {
+            "Action": "Diffusion compte-rendu kick-off",
+            "Responsable": "M. Wathek",
+            "Date": "02/09/2025",
+            "Statut": "Terminé"
+          }
+        ],
+        "row_count": 5
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "03_RID_Log.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\03_RID_Log.xlsx",
+    "sheets": [
+      {
+        "name": "Risques",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Impact",
+          "Probabilité",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "R001",
+            "Description": "Disponibilité limitée des key users Coficab pour les ateliers",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "Nizar B.",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R002",
+            "Description": "Complexité du processus STO intercompany",
+            "Impact": "Moyen",
+            "Probabilité": "Élevée",
+            "Responsable": "C. Ben Ali",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R003",
+            "Description": "Qualité des données de migration insuffisante",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R004",
+            "Description": "Retard de livraison développements ABAP ePPDS",
+            "Impact": "Élevé",
+            "Probabilité": "Faible",
+            "Responsable": "H. Ammar",
+            "Statut": "Clos"
+          },
+          {
+            "ID": "R005",
+            "Description": "N\\A",
+            "Impact": "moyen",
+            "Probabilité": "faible",
+            "Responsable": "souad",
+            "Statut": "ouvert"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Issues",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Priorité",
+          "Responsable",
+          "Date",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "I001",
+            "Description": "Environnement de test QAS indisponible 2 jours",
+            "Priorité": "Haute",
+            "Responsable": "Basis Team",
+            "Date": "26/10/2025",
+            "Statut": "Résolu"
+          },
+          {
+            "ID": "I002",
+            "Description": "Divergence de mapping champs fournisseurs",
+            "Priorité": "Moyenne",
+            "Responsable": "C. Ben Ali",
+            "Date": "10/11/2025",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "I003",
+            "Description": "Blocage validation SFD module SD",
+            "Priorité": "Haute",
+            "Responsable": "Y. Karray",
+            "Date": "20/11/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Décisions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Sujet",
+          "Décision prise",
+          "Décideur",
+          "Date",
+          "Impact"
+        ],
+        "sample_data": [
+          {
+            "ID": "D001",
+            "Sujet": "Choix architecture cible: React/Vite + Node/Express + SQLite",
+            "Décision prise": "Validé par Nizar B.",
+            "Décideur": "Nizar B.",
+            "Date": "06/09/2025",
+            "Impact": "Structurant pour le kit PMO local"
+          },
+          {
+            "ID": "D002",
+            "Sujet": "Gestion des gaps MM via développement Z (WRICEF)",
+            "Décision prise": "Approuvé",
+            "Décideur": "Chef de Projet Coficab",
+            "Date": "05/11/2025",
+            "Impact": "Impact charge développement"
+          },
+          {
+            "ID": "D003",
+            "Sujet": "Fréquence des recordings de sessions: hebdomadaire (lundi)",
+            "Décision prise": "Validé",
+            "Décideur": "Nizar B.",
+            "Date": "04/09/2025",
+            "Impact": "Process SharePoint"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Plan d'actions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Action",
+          "Lié à (Risque/Issue)",
+          "Responsable",
+          "Échéance",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "A001",
+            "Action": "Relancer key users pour planification ateliers",
+            "Lié à (Risque/Issue)": "R001",
+            "Responsable": "M. Wathek",
+            "Échéance": "21/09/2025",
+            "Statut": "En cours"
+          },
+          {
+            "ID": "A002",
+            "Action": "Organiser atelier de nettoyage données Vendor Master",
+            "Lié à (Risque/Issue)": "R003",
+            "Responsable": "R. Jendoubi",
+            "Échéance": "25/11/2025",
+            "Statut": "Planifié"
+          },
+          {
+            "ID": "A003",
+            "Action": "Documenter la logique STO intercompany",
+            "Lié à (Risque/Issue)": "R002",
+            "Responsable": "C. Ben Ali",
+            "Échéance": "31/10/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "04_PAQSI.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\04_PAQSI.xlsx",
+    "sheets": [
+      {
+        "name": "Processus qualité",
+        "hidden": false,
+        "columns": [
+          "Processus",
+          "Règle",
+          "Fréquence contrôle",
+          "Responsable"
+        ],
+        "sample_data": [
+          {
+            "Processus": "Revue des livrables PMO",
+            "Règle": "Double relecture PMO + Chef de Projet avant diffusion",
+            "Fréquence contrôle": "À chaque livrable",
+            "Responsable": "M. Wathek"
+          },
+          {
+            "Processus": "Contrôle du WRICEF Register",
+            "Règle": "Statut mis à jour hebdomadairement",
+            "Fréquence contrôle": "Hebdomadaire",
+            "Responsable": "M. Wathek"
+          },
+          {
+            "Processus": "Revue de code ABAP",
+            "Règle": "Peer review obligatoire avant transport",
+            "Fréquence contrôle": "À chaque développement",
+            "Responsable": "H. Ammar"
+          },
+          {
+            "Processus": "Contrôle qualité migration données",
+            "Règle": "Taux d'erreur < 2% avant chargement final",
+            "Fréquence contrôle": "Par vague de migration",
+            "Responsable": "R. Jendoubi"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Validation livrables",
+        "hidden": false,
+        "columns": [
+          "Livrable",
+          "Critère validation",
+          "Statut",
+          "Validé par"
+        ],
+        "sample_data": [
+          {
+            "Livrable": "Project Management Plan",
+            "Critère validation": "Complétude gouvernance + RACI + staffing",
+            "Statut": "Validé",
+            "Validé par": "Nizar B."
+          },
+          {
+            "Livrable": "Fit-Gap Register - MM",
+            "Critère validation": "100% des besoins qualifiés Fit/Gap",
+            "Statut": "En cours",
+            "Validé par": "C. Ben Ali"
+          },
+          {
+            "Livrable": "SFG Module SD",
+            "Critère validation": "Revue fonctionnelle + signature Key User",
+            "Statut": "En attente",
+            "Validé par": "Y. Karray"
+          },
+          {
+            "Livrable": "Plan de cutover",
+            "Critère validation": "Séquencement validé par toutes les équipes",
+            "Statut": "Non démarré",
+            "Validé par": "Nizar B."
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Indicateurs qualité",
+        "hidden": false,
+        "columns": [
+          "Indicateur",
+          "Cible",
+          "Valeur actuelle",
+          "Fréquence"
+        ],
+        "sample_data": [
+          {
+            "Indicateur": "Taux de livrables validés au 1er passage",
+            "Cible": "≥ 85%",
+            "Valeur actuelle": "78%",
+            "Fréquence": "Mensuelle"
+          },
+          {
+            "Indicateur": "Taux d'anomalies bloquantes en test",
+            "Cible": "< 5%",
+            "Valeur actuelle": "3%",
+            "Fréquence": "Hebdomadaire"
+          },
+          {
+            "Indicateur": "Taux de complétude Fit-Gap Register",
+            "Cible": "100% en fin d'Explore",
+            "Valeur actuelle": "62%",
+            "Fréquence": "Hebdomadaire"
+          },
+          {
+            "Indicateur": "Délai moyen de traitement des issues",
+            "Cible": "< 5 jours",
+            "Valeur actuelle": "6 jours",
+            "Fréquence": "Hebdomadaire"
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "05_Project_Dashboard_Prepare.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\05_Project_Dashboard_Prepare.xlsx",
+    "sheets": [
+      {
+        "name": "KPI démarrage",
+        "hidden": false,
+        "columns": [
+          "Indicateur",
+          "Valeur",
+          "Cible",
+          "RAG"
+        ],
+        "sample_data": [
+          {
+            "Indicateur": "Staffing complété",
+            "Valeur": "85%",
+            "Cible": "100%",
+            "RAG": "Orange"
+          },
+          {
+            "Indicateur": "PMP validé",
+            "Valeur": "Oui",
+            "Cible": "Oui",
+            "RAG": "Vert"
+          },
+          {
+            "Indicateur": "Macro-planning validé",
+            "Valeur": "Oui",
+            "Cible": "Oui",
+            "RAG": "Vert"
+          },
+          {
+            "Indicateur": "Kick-off réalisé",
+            "Valeur": "Oui",
+            "Cible": "Oui",
+            "RAG": "Vert"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Avancement",
+        "hidden": false,
+        "columns": [
+          "Jalon",
+          "% avancement",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Jalon": "Rédaction PMP",
+            "% avancement": 100,
+            "Statut": "Terminé"
+          },
+          {
+            "Jalon": "Validation Macro-planning",
+            "% avancement": 100,
+            "Statut": "Terminé"
+          },
+          {
+            "Jalon": "Staffing équipe",
+            "% avancement": 85,
+            "Statut": "En cours"
+          },
+          {
+            "Jalon": "Fin phase Prepare",
+            "% avancement": 95,
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Budget & Staffing",
+        "hidden": false,
+        "columns": [
+          "Poste",
+          "Budget prévu",
+          "Réel",
+          "Écart"
+        ],
+        "sample_data": [
+          {
+            "Poste": "Consulting fonctionnel",
+            "Budget prévu": 180000,
+            "Réel": 42000,
+            "Écart": 138000
+          },
+          {
+            "Poste": "Développement ABAP",
+            "Budget prévu": 90000,
+            "Réel": 12000,
+            "Écart": 78000
+          },
+          {
+            "Poste": "Data Migration",
+            "Budget prévu": 60000,
+            "Réel": 8000,
+            "Écart": 52000
+          },
+          {
+            "Poste": "PMO / Gestion de projet",
+            "Budget prévu": 45000,
+            "Réel": 15000,
+            "Écart": 30000
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "Copie de 01_Project_Management_Plan.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\Copie de 01_Project_Management_Plan.xlsx",
+    "sheets": [
+      {
+        "name": "Gouvernance",
+        "hidden": false,
+        "columns": [
+          "Instance",
+          "Rôle",
+          "Fréquence réunion",
+          "Participants",
+          "Objet",
+          "Column_6",
+          "Column_7",
+          "Column_8",
+          "Column_9",
+          "Column_10",
+          "Column_11",
+          "Column_12",
+          "Column_13",
+          "Column_14",
+          "Column_15",
+          "Column_16",
+          "Column_17",
+          "Column_18",
+          "Column_19"
+        ],
+        "sample_data": [
+          {
+            "Instance": "Comité de Pilotage (COPIL)",
+            "Rôle": "Décision stratégique",
+            "Fréquence réunion": "Mensuelle",
+            "Participants": "Direction Coficab, Direction Inetum, Chef de Projet",
+            "Objet": "Suivi avancement global, arbitrages budgétaires",
+            "Column_6": null,
+            "Column_7": null,
+            "Column_8": null,
+            "Column_9": null,
+            "Column_10": null,
+            "Column_11": null,
+            "Column_12": null,
+            "Column_13": null,
+            "Column_14": null,
+            "Column_15": null,
+            "Column_16": null,
+            "Column_17": null,
+            "Column_18": null,
+            "Column_19": "Fréquence réunion"
+          },
+          {
+            "Instance": "Comité de Projet (COPROJ)",
+            "Rôle": "Pilotage opérationnel",
+            "Fréquence réunion": "Hebdomadaire",
+            "Participants": "Chef de Projet, PMO, Leads modules",
+            "Objet": "Suivi planning, risques, actions",
+            "Column_6": null,
+            "Column_7": null,
+            "Column_8": null,
+            "Column_9": null,
+            "Column_10": null,
+            "Column_11": null,
+            "Column_12": null,
+            "Column_13": null,
+            "Column_14": null,
+            "Column_15": null,
+            "Column_16": null,
+            "Column_17": null,
+            "Column_18": null,
+            "Column_19": "Mensuelle"
+          },
+          {
+            "Instance": "Réunion PMO",
+            "Rôle": "Coordination transverse",
+            "Fréquence réunion": "Hebdomadaire",
+            "Participants": "M. Wathek, Nizar B.",
+            "Objet": "Mise à jour registres, reporting",
+            "Column_6": null,
+            "Column_7": null,
+            "Column_8": null,
+            "Column_9": null,
+            "Column_10": null,
+            "Column_11": null,
+            "Column_12": null,
+            "Column_13": null,
+            "Column_14": null,
+            "Column_15": null,
+            "Column_16": null,
+            "Column_17": null,
+            "Column_18": null,
+            "Column_19": "Hebdomadaire"
+          },
+          {
+            "Instance": "Daily Stand-up Équipe",
+            "Rôle": "Suivi opérationnel quotidien",
+            "Fréquence réunion": "Quotidienne",
+            "Participants": "Consultants fonctionnels, Développeurs",
+            "Objet": "Point d'avancement, blocages",
+            "Column_6": null,
+            "Column_7": null,
+            "Column_8": null,
+            "Column_9": null,
+            "Column_10": null,
+            "Column_11": null,
+            "Column_12": null,
+            "Column_13": null,
+            "Column_14": null,
+            "Column_15": null,
+            "Column_16": null,
+            "Column_17": null,
+            "Column_18": null,
+            "Column_19": "Quotidienne"
+          },
+          {
+            "Instance": "Comité Qualité",
+            "Rôle": "Contrôle qualité livrables",
+            "Fréquence réunion": "Bi-mensuelle",
+            "Participants": "Nizar B., Responsable Qualité Coficab",
+            "Objet": "Revue des livrables, non-conformités",
+            "Column_6": null,
+            "Column_7": null,
+            "Column_8": null,
+            "Column_9": null,
+            "Column_10": null,
+            "Column_11": null,
+            "Column_12": null,
+            "Column_13": null,
+            "Column_14": null,
+            "Column_15": null,
+            "Column_16": null,
+            "Column_17": null,
+            "Column_18": null,
+            "Column_19": "Bi-mensuelle"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "RACI",
+        "hidden": false,
+        "columns": [
+          "Activité/Livrable",
+          "R",
+          "A",
+          "C",
+          "I",
+          "Phase"
+        ],
+        "sample_data": [
+          {
+            "Activité/Livrable": "Rédaction Project Management Plan",
+            "R": "M. Wathek",
+            "A": "Nizar B.",
+            "C": "Chef de Projet Coficab",
+            "I": "COPIL",
+            "Phase": "Prepare"
+          },
+          {
+            "Activité/Livrable": "Validation Macro-planning",
+            "R": "Nizar B.",
+            "A": "Chef de Projet Coficab",
+            "C": "Leads modules",
+            "I": "COPROJ",
+            "Phase": "Prepare"
+          },
+          {
+            "Activité/Livrable": "Animation Workshops Fit-Gap",
+            "R": "C. Ben Ali / Y. Karray",
+            "A": "Nizar B.",
+            "C": "Key Users Coficab",
+            "I": "PMO",
+            "Phase": "Explore"
+          },
+          {
+            "Activité/Livrable": "Suivi WRICEF Register",
+            "R": "M. Wathek",
+            "A": "Nizar B.",
+            "C": "S. Trabelsi",
+            "I": "COPROJ",
+            "Phase": "Explore/Realize"
+          },
+          {
+            "Activité/Livrable": "Recette UAT",
+            "R": "Key Users Coficab",
+            "A": "Chef de Projet Coficab",
+            "C": "Consultants fonctionnels",
+            "I": "COPIL",
+            "Phase": "Deploy"
+          }
+        ],
+        "row_count": 12
+      },
+      {
+        "name": "Staffing",
+        "hidden": false,
+        "columns": [
+          "Nom",
+          "Rôle",
+          "Module",
+          "% Allocation",
+          "Date début",
+          "Date fin"
+        ],
+        "sample_data": [
+          {
+            "Nom": "Nizar B.",
+            "Rôle": "Chef de Projet / PM",
+            "Module": "Transverse",
+            "% Allocation": 100,
+            "Date début": "01/09/2025",
+            "Date fin": "29/04/2026"
+          },
+          {
+            "Nom": "M. Wathek",
+            "Rôle": "PMO",
+            "Module": "Transverse",
+            "% Allocation": 100,
+            "Date début": "01/09/2025",
+            "Date fin": "29/04/2026"
+          },
+          {
+            "Nom": "C. Ben Ali",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "MM",
+            "% Allocation": 100,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          },
+          {
+            "Nom": "Y. Karray",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "SD",
+            "% Allocation": 80,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          },
+          {
+            "Nom": "S. Trabelsi",
+            "Rôle": "Consultant Fonctionnel",
+            "Module": "FI/CO",
+            "% Allocation": 100,
+            "Date début": "16/09/2025",
+            "Date fin": "20/03/2026"
+          }
+        ],
+        "row_count": 7
+      },
+      {
+        "name": "Communication",
+        "hidden": false,
+        "columns": [
+          "Type comm.",
+          "Fréquence",
+          "Émetteur",
+          "Destinataires",
+          "Canal"
+        ],
+        "sample_data": [
+          {
+            "Type comm.": "Compte-rendu COPIL",
+            "Fréquence": "Mensuelle",
+            "Émetteur": "Nizar B.",
+            "Destinataires": "Direction Coficab / Inetum",
+            "Canal": "Email + SharePoint"
+          },
+          {
+            "Type comm.": "Rapport d'avancement PMO",
+            "Fréquence": "Hebdomadaire",
+            "Émetteur": "M. Wathek",
+            "Destinataires": "COPROJ",
+            "Canal": "Teams + Email"
+          },
+          {
+            "Type comm.": "Notification alerte risque/retard",
+            "Fréquence": "Temps réel",
+            "Émetteur": "PMO Toolkit (automatique)",
+            "Destinataires": "Leads modules concernés",
+            "Canal": "Email / Teams"
+          },
+          {
+            "Type comm.": "Newsletter projet",
+            "Fréquence": "Mensuelle",
+            "Émetteur": "PMO",
+            "Destinataires": "Ensemble des collaborateurs Coficab",
+            "Canal": "Email"
+          },
+          {
+            "Type comm.": "Support session recordings",
+            "Fréquence": "Hebdomadaire (lundi)",
+            "Émetteur": "M. Wathek",
+            "Destinataires": "Équipe projet",
+            "Canal": "SharePoint"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Contacts",
+        "hidden": false,
+        "columns": [
+          "Nom",
+          "Société",
+          "Rôle",
+          "Email",
+          "Téléphone"
+        ],
+        "sample_data": [
+          {
+            "Nom": "Nizar B.",
+            "Société": "Inetum",
+            "Rôle": "Chef de Projet",
+            "Email": "nizar.b@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "M. Wathek",
+            "Société": "Inetum",
+            "Rôle": "PMO Intern",
+            "Email": "wathek@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "C. Ben Ali",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP MM",
+            "Email": "c.benali@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "Y. Karray",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP SD",
+            "Email": "y.karray@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          },
+          {
+            "Nom": "S. Trabelsi",
+            "Société": "Inetum",
+            "Rôle": "Consultant SAP FI/CO",
+            "Email": "s.trabelsi@inetum.com",
+            "Téléphone": "+216 XX XXX XXX"
+          }
+        ],
+        "row_count": 6
+      }
+    ]
+  },
+  {
+    "phase": "Prepare",
+    "file": "IC-PMO-Strategy-Roadmap-17742_FR.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Prepare\\IC-PMO-Strategy-Roadmap-17742_FR.xlsx",
+    "sheets": [
+      {
+        "name": "Feuille de route de la stratégi",
+        "hidden": false,
+        "columns": [
+          "Column_1",
+          "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO",
+          "Column_3",
+          "Column_4",
+          "Column_5",
+          "Column_6",
+          "Column_7"
+        ],
+        "sample_data": [
+          {
+            "Column_1": null,
+            "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO": "20XX ",
+            "Column_3": null,
+            "Column_4": null,
+            "Column_5": null,
+            "Column_6": null,
+            "Column_7": null
+          },
+          {
+            "Column_1": null,
+            "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO": "MOIS 1",
+            "Column_3": "MOIS 2",
+            "Column_4": "MOIS 3",
+            "Column_5": "MOIS 4",
+            "Column_6": "MOIS 5",
+            "Column_7": "MOIS 6"
+          },
+          {
+            "Column_1": null,
+            "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO": "PHASE 1 : PLANIFICATION DU PROJET",
+            "Column_3": null,
+            "Column_4": null,
+            "Column_5": null,
+            "Column_6": null,
+            "Column_7": null
+          },
+          {
+            "Column_1": null,
+            "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO": "PHASE 2 : MISE EN ŒUVRE",
+            "Column_3": null,
+            "Column_4": null,
+            "Column_5": null,
+            "Column_6": null,
+            "Column_7": null
+          },
+          {
+            "Column_1": null,
+            "MODÈLE DE FEUILLE DE ROUTE DE LA STRATÉGIE DU PMO": "PHASE 3 : SUIVI",
+            "Column_3": null,
+            "Column_4": null,
+            "Column_5": null,
+            "Column_6": null,
+            "Column_7": null
+          }
+        ],
+        "row_count": 7
+      },
+      {
+        "name": "- Exclusion de responsabilité -",
+        "hidden": false,
+        "columns": [
+          "Column_1",
+          "Tous les articles, modèles ou informations proposés par Smartsheet sur le site web sont fournis à titre de référence uniquement. Bien que nous nous efforcions de maintenir les informations à jour et exactes, nous ne faisons aucune déclaration, ni n’offrons aucune garantie, de quelque nature que ce soit, expresse ou implicite, quant à l’exhaustivité, l’exactitude, la fiabilité, la pertinence ou la disponibilité du site web, ou des informations, articles, modèles ou graphiques liés, contenus sur le site. Toute la confiance que vous accordez à ces informations relève de votre propre responsabilité, à vos propres risques."
+        ],
+        "sample_data": [],
+        "row_count": 0
+      }
+    ]
+  },
+  {
+    "phase": "Explore",
+    "file": "01_Workshop_Management_Workbook.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Explore\\01_Workshop_Management_Workbook.xlsx",
+    "sheets": [
+      {
+        "name": "Planning ateliers",
+        "hidden": false,
+        "columns": [
+          "ID Workshop",
+          "Module",
+          "Sujet",
+          "Date",
+          "Animateur"
+        ],
+        "sample_data": [
+          {
+            "ID Workshop": "WS-MM-01",
+            "Module": "MM",
+            "Sujet": "Organisation achats & structure organisationnelle",
+            "Date": "21/09/2025",
+            "Animateur": "C. Ben Ali"
+          },
+          {
+            "ID Workshop": "WS-MM-02",
+            "Module": "MM",
+            "Sujet": "Material Master & Vendor Master",
+            "Date": "25/09/2025",
+            "Animateur": "C. Ben Ali"
+          },
+          {
+            "ID Workshop": "WS-MM-03",
+            "Module": "MM",
+            "Sujet": "Processus Procure-to-Pay (PR-PO-GR-IR)",
+            "Date": "29/09/2025",
+            "Animateur": "C. Ben Ali"
+          },
+          {
+            "ID Workshop": "WS-SD-01",
+            "Module": "SD",
+            "Sujet": "Processus de vente export/local",
+            "Date": "01/10/2025",
+            "Animateur": "Y. Karray"
+          },
+          {
+            "ID Workshop": "WS-FI-01",
+            "Module": "FI/CO",
+            "Sujet": "Plan comptable & centres de coûts",
+            "Date": "05/10/2025",
+            "Animateur": "S. Trabelsi"
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "Présence",
+        "hidden": false,
+        "columns": [
+          "Workshop",
+          "Participant",
+          "Société",
+          "Présent (O/N)"
+        ],
+        "sample_data": [
+          {
+            "Workshop": "WS-MM-01",
+            "Participant": "Key User Achats",
+            "Société": "Coficab",
+            "Présent (O/N)": "O"
+          },
+          {
+            "Workshop": "WS-MM-01",
+            "Participant": "C. Ben Ali",
+            "Société": "Inetum",
+            "Présent (O/N)": "O"
+          },
+          {
+            "Workshop": "WS-MM-02",
+            "Participant": "Key User Achats",
+            "Société": "Coficab",
+            "Présent (O/N)": "O"
+          },
+          {
+            "Workshop": "WS-MM-02",
+            "Participant": "Key User Logistique",
+            "Société": "Coficab",
+            "Présent (O/N)": "N"
+          },
+          {
+            "Workshop": "WS-SD-01",
+            "Participant": "Key User Ventes",
+            "Société": "Coficab",
+            "Présent (O/N)": "O"
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "Comptes rendus",
+        "hidden": false,
+        "columns": [
+          "Workshop",
+          "Date",
+          "Décisions",
+          "Points ouverts"
+        ],
+        "sample_data": [
+          {
+            "Workshop": "WS-MM-01",
+            "Date": "21/09/2025",
+            "Décisions": "Structure organisationnelle validée (1 Company Code, 3 Plants)",
+            "Points ouverts": "Validation des Purchasing Groups en attente"
+          },
+          {
+            "Workshop": "WS-MM-02",
+            "Date": "25/09/2025",
+            "Décisions": "Champs personnalisés Material Master identifiés",
+            "Points ouverts": "Mapping Vendor Master à finaliser"
+          },
+          {
+            "Workshop": "WS-SD-01",
+            "Date": "01/10/2025",
+            "Décisions": "Processus de vente export confirmé conforme standard SAP",
+            "Points ouverts": "Gestion des incoterms spécifiques à clarifier"
+          },
+          {
+            "Workshop": "WS-PPDS-01",
+            "Date": "11/10/2025",
+            "Décisions": "Périmètre ePPDS cadré avec l'équipe planification Coficab",
+            "Points ouverts": "Besoin de workshop complémentaire"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Actions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Action",
+          "Responsable",
+          "Échéance",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "A-EXP-01",
+            "Action": "Finaliser mapping Vendor Master",
+            "Responsable": "C. Ben Ali",
+            "Échéance": "06/10/2025",
+            "Statut": "En cours"
+          },
+          {
+            "ID": "A-EXP-02",
+            "Action": "Clarifier gestion incoterms spécifiques",
+            "Responsable": "Y. Karray",
+            "Échéance": "09/10/2025",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "A-EXP-03",
+            "Action": "Planifier atelier complémentaire ePPDS",
+            "Responsable": "M. Wathek",
+            "Échéance": "16/10/2025",
+            "Statut": "Ouvert"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Formations",
+        "hidden": false,
+        "columns": [
+          "Session",
+          "Public cible",
+          "Date",
+          "Formateur",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Session": "Introduction SAP Activate",
+            "Public cible": "Équipe projet Coficab",
+            "Date": "06/09/2025",
+            "Formateur": "Nizar B.",
+            "Statut": "Terminé"
+          },
+          {
+            "Session": "Formation Fit-Gap Analysis",
+            "Public cible": "Key Users",
+            "Date": "19/09/2025",
+            "Formateur": "C. Ben Ali",
+            "Statut": "Terminé"
+          },
+          {
+            "Session": "Formation module MM avancée",
+            "Public cible": "Key Users Achats",
+            "Date": "21/10/2025",
+            "Formateur": "C. Ben Ali",
+            "Statut": "Planifié"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Explore",
+    "file": "02_Fit_Gap_Register.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Explore\\02_Fit_Gap_Register.xlsx",
+    "sheets": [
+      {
+        "name": "Fit-Gap",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Besoin",
+          "Fit/Gap",
+          "Priorité"
+        ],
+        "sample_data": [
+          {
+            "ID": "FG-001",
+            "Module": "MM",
+            "Besoin": "Gestion des matières premières multi-plants",
+            "Fit/Gap": "Fit",
+            "Priorité": "Haute"
+          },
+          {
+            "ID": "FG-002",
+            "Module": "MM",
+            "Besoin": "Contrôle qualité fournisseur spécifique Coficab",
+            "Fit/Gap": "Gap",
+            "Priorité": "Haute"
+          },
+          {
+            "ID": "FG-003",
+            "Module": "MM",
+            "Besoin": "Processus STO intercompany",
+            "Fit/Gap": "Fit",
+            "Priorité": "Moyenne"
+          },
+          {
+            "ID": "FG-004",
+            "Module": "SD",
+            "Besoin": "Gestion incoterms export spécifiques",
+            "Fit/Gap": "Gap",
+            "Priorité": "Moyenne"
+          },
+          {
+            "ID": "FG-005",
+            "Module": "FI/CO",
+            "Besoin": "Reporting analytique par centre de coûts",
+            "Fit/Gap": "Fit",
+            "Priorité": "Haute"
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "WRICEF",
+        "hidden": false,
+        "columns": [
+          "ID WRICEF",
+          "Type",
+          "Module",
+          "Description",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID WRICEF": "WR-001",
+            "Type": "Workflow",
+            "Module": "MM",
+            "Description": "Workflow validation qualité fournisseur",
+            "Statut": "En cours"
+          },
+          {
+            "ID WRICEF": "WR-002",
+            "Type": "Report",
+            "Module": "FI/CO",
+            "Description": "Rapport analytique centres de coûts personnalisé",
+            "Statut": "Planifié"
+          },
+          {
+            "ID WRICEF": "WR-003",
+            "Type": "Interface",
+            "Module": "SD",
+            "Description": "Interface EDI clients export",
+            "Statut": "En cours"
+          },
+          {
+            "ID WRICEF": "WR-004",
+            "Type": "Conversion",
+            "Module": "Transverse",
+            "Description": "Conversion données Vendor Master",
+            "Statut": "Planifié"
+          },
+          {
+            "ID WRICEF": "WR-005",
+            "Type": "Enhancement",
+            "Module": "PP/DS (ePPDS)",
+            "Description": "Enrichissement algorithme planification ePPDS",
+            "Statut": "Ouvert"
+          }
+        ],
+        "row_count": 6
+      },
+      {
+        "name": "Décisions Gap",
+        "hidden": false,
+        "columns": [
+          "Gap lié",
+          "Décision",
+          "Décideur",
+          "Date"
+        ],
+        "sample_data": [
+          {
+            "Gap lié": "FG-002",
+            "Décision": "Développement workflow qualité (WR-001)",
+            "Décideur": "Chef de Projet Coficab",
+            "Date": "06/11/2025"
+          },
+          {
+            "Gap lié": "FG-004",
+            "Décision": "Paramétrage standard + formulaire complémentaire",
+            "Décideur": "Y. Karray",
+            "Date": "10/11/2025"
+          },
+          {
+            "Gap lié": "FG-006",
+            "Décision": "Développement enhancement ePPDS (WR-005)",
+            "Décideur": "Nizar B.",
+            "Date": "12/11/2025"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Suivi DP",
+        "hidden": false,
+        "columns": [
+          "Demande de Prestation",
+          "Statut",
+          "Charge estimée"
+        ],
+        "sample_data": [
+          {
+            "Demande de Prestation": "DP-2025-014 - Workflow qualité fournisseur",
+            "Statut": "Approuvée",
+            "Charge estimée": "8 j/h"
+          },
+          {
+            "Demande de Prestation": "DP-2025-015 - Interface EDI clients export",
+            "Statut": "En validation",
+            "Charge estimée": "12 j/h"
+          },
+          {
+            "Demande de Prestation": "DP-2025-016 - Enhancement ePPDS",
+            "Statut": "Approuvée",
+            "Charge estimée": "15 j/h"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Explore",
+    "file": "03_Deliverable_Register.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Explore\\03_Deliverable_Register.xlsx",
+    "sheets": [
+      {
+        "name": "SFG",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Version",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "SFG-MM-01",
+            "Module": "MM",
+            "Version": "v1.0",
+            "Responsable": "C. Ben Ali",
+            "Statut": "Validé"
+          },
+          {
+            "ID": "SFG-SD-01",
+            "Module": "SD",
+            "Version": "v0.9",
+            "Responsable": "Y. Karray",
+            "Statut": "En revue"
+          },
+          {
+            "ID": "SFG-FI-01",
+            "Module": "FI/CO",
+            "Version": "v1.0",
+            "Responsable": "S. Trabelsi",
+            "Statut": "Validé"
+          },
+          {
+            "ID": "SFG-PPDS-01",
+            "Module": "PP/DS (ePPDS)",
+            "Version": "v0.5",
+            "Responsable": "H. Ammar",
+            "Statut": "Brouillon"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "SFD",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Version",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "SFD-WR001",
+            "Module": "MM",
+            "Version": "v0.8",
+            "Responsable": "C. Ben Ali",
+            "Statut": "En revue"
+          },
+          {
+            "ID": "SFD-WR003",
+            "Module": "SD",
+            "Version": "v0.5",
+            "Responsable": "Y. Karray",
+            "Statut": "Brouillon"
+          },
+          {
+            "ID": "SFD-WR005",
+            "Module": "PP/DS (ePPDS)",
+            "Version": "v0.3",
+            "Responsable": "H. Ammar",
+            "Statut": "Brouillon"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Suivi validations",
+        "hidden": false,
+        "columns": [
+          "Livrable",
+          "Date envoi",
+          "Validé par",
+          "Date validation"
+        ],
+        "sample_data": [
+          {
+            "Livrable": "SFG-MM-01",
+            "Date envoi": "29/10/2025",
+            "Validé par": "Key User Achats Coficab",
+            "Date validation": "03/11/2025"
+          },
+          {
+            "Livrable": "SFG-FI-01",
+            "Date envoi": "31/10/2025",
+            "Validé par": "Key User Finance Coficab",
+            "Date validation": "06/11/2025"
+          },
+          {
+            "Livrable": "SFG-SD-01",
+            "Date envoi": "04/11/2025",
+            "Validé par": null,
+            "Date validation": null
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Explore",
+    "file": "04_Data_Migration_Workbook_Explore.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Explore\\04_Data_Migration_Workbook_Explore.xlsx",
+    "sheets": [
+      {
+        "name": "Objets de migration",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Source",
+          "Volume estimé",
+          "Priorité"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Source": "Legacy ERP Coficab",
+            "Volume estimé": "~15 000 fiches",
+            "Priorité": "Haute"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Source": "Legacy ERP Coficab",
+            "Volume estimé": "~2 200 fournisseurs",
+            "Priorité": "Haute"
+          },
+          {
+            "Objet": "Customer Master",
+            "Source": "Legacy ERP Coficab",
+            "Volume estimé": "~800 clients",
+            "Priorité": "Moyenne"
+          },
+          {
+            "Objet": "Open POs",
+            "Source": "Legacy ERP Coficab",
+            "Volume estimé": "~1 500 commandes",
+            "Priorité": "Moyenne"
+          },
+          {
+            "Objet": "Stocks initiaux",
+            "Source": "Legacy ERP Coficab",
+            "Volume estimé": "3 plants",
+            "Priorité": "Haute"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Mapping",
+        "hidden": false,
+        "columns": [
+          "Champ source",
+          "Champ cible",
+          "Règle transformation"
+        ],
+        "sample_data": [
+          {
+            "Champ source": "MAT_CODE",
+            "Champ cible": "MATNR",
+            "Règle transformation": "Complément à 18 caractères, zéros à gauche"
+          },
+          {
+            "Champ source": "VENDOR_ID",
+            "Champ cible": "LIFNR",
+            "Règle transformation": "Reprise directe, contrôle doublons"
+          },
+          {
+            "Champ source": "PLANT_CODE",
+            "Champ cible": "WERKS",
+            "Règle transformation": "Table de correspondance (3 plants)"
+          },
+          {
+            "Champ source": "UNIT_MEASURE",
+            "Champ cible": "MEINS",
+            "Règle transformation": "Table de correspondance unités ISO"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Qualité données",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Anomalie",
+          "Sévérité",
+          "Responsable nettoyage"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Anomalie": "Doublons de codes matières (~3%)",
+            "Sévérité": "Moyenne",
+            "Responsable nettoyage": "R. Jendoubi"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Anomalie": "Coordonnées bancaires manquantes",
+            "Sévérité": "Haute",
+            "Responsable nettoyage": "R. Jendoubi"
+          },
+          {
+            "Objet": "Customer Master",
+            "Anomalie": "Adresses incomplètes",
+            "Sévérité": "Faible",
+            "Responsable nettoyage": "R. Jendoubi"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Planning migration",
+        "hidden": false,
+        "columns": [
+          "Étape",
+          "Date",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Étape": "Extraction données legacy",
+            "Date": "05/11/2025",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Terminé"
+          },
+          {
+            "Étape": "Nettoyage & dédoublonnage",
+            "Date": "15/11/2025",
+            "Responsable": "R. Jendoubi",
+            "Statut": "En cours"
+          },
+          {
+            "Étape": "Mapping validé",
+            "Date": "25/11/2025",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Planifié"
+          },
+          {
+            "Étape": "Premier mock chargement",
+            "Date": "05/12/2025",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Planifié"
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Explore",
+    "file": "05_Project_Dashboard_Explore.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Explore\\05_Project_Dashboard_Explore.xlsx",
+    "sheets": [
+      {
+        "name": "Avancement workshops",
+        "hidden": false,
+        "columns": [
+          "Module",
+          "% réalisé",
+          "Nb workshops planifiés/faits"
+        ],
+        "sample_data": [
+          {
+            "Module": "MM",
+            "% réalisé": 80,
+            "Nb workshops planifiés/faits": "5/6"
+          },
+          {
+            "Module": "SD",
+            "% réalisé": 60,
+            "Nb workshops planifiés/faits": "3/5"
+          },
+          {
+            "Module": "FI/CO",
+            "% réalisé": 50,
+            "Nb workshops planifiés/faits": "2/4"
+          },
+          {
+            "Module": "PP/DS (ePPDS)",
+            "% réalisé": 40,
+            "Nb workshops planifiés/faits": "2/5"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Validation livrables",
+        "hidden": false,
+        "columns": [
+          "% SFG validés",
+          "% SFD validés"
+        ],
+        "sample_data": [
+          {
+            "% SFG validés": 45,
+            "% SFD validés": 15
+          }
+        ],
+        "row_count": 1
+      },
+      {
+        "name": "KPI globaux",
+        "hidden": false,
+        "columns": [
+          "Indicateur",
+          "Valeur",
+          "Cible",
+          "RAG"
+        ],
+        "sample_data": [
+          {
+            "Indicateur": "Taux de complétude Fit-Gap Register",
+            "Valeur": "62%",
+            "Cible": "100%",
+            "RAG": "Orange"
+          },
+          {
+            "Indicateur": "Taux de workshops réalisés",
+            "Valeur": "58%",
+            "Cible": "100%",
+            "RAG": "Orange"
+          },
+          {
+            "Indicateur": "Taux de SFG validés",
+            "Valeur": "45%",
+            "Cible": "100%",
+            "RAG": "Rouge"
+          },
+          {
+            "Indicateur": "Taux d'anomalies qualité données",
+            "Valeur": "3%",
+            "Cible": "< 2%",
+            "RAG": "Rouge"
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Realize",
+    "file": "01_Development_Configuration_Tracker.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Realize\\01_Development_Configuration_Tracker.xlsx",
+    "sheets": [
+      {
+        "name": "Paramétrages",
+        "hidden": false,
+        "columns": [
+          "Module",
+          "Objet config",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Module": "MM",
+            "Objet config": "Organisation achats (Company Code, Plant, Purchasing Org/Group)",
+            "Responsable": "C. Ben Ali",
+            "Statut": "Terminé"
+          },
+          {
+            "Module": "MM",
+            "Objet config": "Material Master - Vues et champs personnalisés",
+            "Responsable": "C. Ben Ali",
+            "Statut": "En cours"
+          },
+          {
+            "Module": "SD",
+            "Objet config": "Circuits de vente & documents commerciaux",
+            "Responsable": "Y. Karray",
+            "Statut": "En cours"
+          },
+          {
+            "Module": "FI/CO",
+            "Objet config": "Plan comptable & centres de coûts",
+            "Responsable": "S. Trabelsi",
+            "Statut": "Terminé"
+          },
+          {
+            "Module": "PP/DS (ePPDS)",
+            "Objet config": "Paramétrage moteur de planification ePPDS",
+            "Responsable": "H. Ammar",
+            "Statut": "Ouvert"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Développements WRICEF",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Type",
+          "Module",
+          "Développeur",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "WR-001",
+            "Type": "Workflow",
+            "Module": "MM",
+            "Développeur": "H. Ammar",
+            "Statut": "En cours"
+          },
+          {
+            "ID": "WR-002",
+            "Type": "Report",
+            "Module": "FI/CO",
+            "Développeur": "H. Ammar",
+            "Statut": "Planifié"
+          },
+          {
+            "ID": "WR-003",
+            "Type": "Interface",
+            "Module": "SD",
+            "Développeur": "H. Ammar",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "WR-005",
+            "Type": "Enhancement",
+            "Module": "PP/DS (ePPDS)",
+            "Développeur": "H. Ammar",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Transports",
+        "hidden": false,
+        "columns": [
+          "N° Transport",
+          "Objet lié",
+          "Date",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "N° Transport": "DEVK900123",
+            "Objet lié": "Config organisation achats MM",
+            "Date": "10/12/2025",
+            "Statut": "Importé en QAS"
+          },
+          {
+            "N° Transport": "DEVK900145",
+            "Objet lié": "WR-001 Workflow qualité fournisseur",
+            "Date": "09/01/2026",
+            "Statut": "En développement"
+          },
+          {
+            "N° Transport": "DEVK900158",
+            "Objet lié": "Config plan comptable FI/CO",
+            "Date": "20/12/2025",
+            "Statut": "Importé en QAS"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Realize",
+    "file": "02_Test_Management_Workbook_Realize.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Realize\\02_Test_Management_Workbook_Realize.xlsx",
+    "sheets": [
+      {
+        "name": "Tests unitaires",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Scénario",
+          "Testeur",
+          "Résultat"
+        ],
+        "sample_data": [
+          {
+            "ID": "TU-001",
+            "Module": "MM",
+            "Scénario": "Création commande d'achat matière première",
+            "Testeur": "C. Ben Ali",
+            "Résultat": "OK"
+          },
+          {
+            "ID": "TU-002",
+            "Module": "MM",
+            "Scénario": "Réception marchandise et facture (3-way match)",
+            "Testeur": "C. Ben Ali",
+            "Résultat": "OK"
+          },
+          {
+            "ID": "TU-003",
+            "Module": "SD",
+            "Scénario": "Création commande de vente export",
+            "Testeur": "Y. Karray",
+            "Résultat": "KO"
+          },
+          {
+            "ID": "TU-004",
+            "Module": "FI/CO",
+            "Scénario": "Comptabilisation facture fournisseur",
+            "Testeur": "S. Trabelsi",
+            "Résultat": "OK"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Tests intégration",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Modules concernés",
+          "Scénario",
+          "Résultat"
+        ],
+        "sample_data": [
+          {
+            "ID": "TI-001",
+            "Modules concernés": "MM-FI",
+            "Scénario": "PR → PO → GR → IR → Paiement bout en bout",
+            "Résultat": "OK"
+          },
+          {
+            "ID": "TI-002",
+            "Modules concernés": "SD-FI",
+            "Scénario": "Commande de vente jusqu'à facturation client",
+            "Résultat": "En cours"
+          },
+          {
+            "ID": "TI-003",
+            "Modules concernés": "MM-PP/DS",
+            "Scénario": "Transfert de besoins vers planification ePPDS",
+            "Résultat": "KO"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Anomalies",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Test lié",
+          "Description",
+          "Priorité",
+          "Statut correction"
+        ],
+        "sample_data": [
+          {
+            "ID": "AN-001",
+            "Test lié": "TU-003",
+            "Description": "Incoterm export non reconnu sur commande de vente",
+            "Priorité": "Haute",
+            "Statut correction": "En cours"
+          },
+          {
+            "ID": "AN-002",
+            "Test lié": "TI-003",
+            "Description": "Erreur de transfert de besoins vers ePPDS",
+            "Priorité": "Haute",
+            "Statut correction": "Ouvert"
+          }
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  {
+    "phase": "Realize",
+    "file": "03_Data_Migration_Workbook_Realize.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Realize\\03_Data_Migration_Workbook_Realize.xlsx",
+    "sheets": [
+      {
+        "name": "Ateliers migration",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Date atelier",
+          "Participants",
+          "Décisions"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Date atelier": "19/01/2026",
+            "Participants": "R. Jendoubi, Key User Logistique",
+            "Décisions": "Règles de dédoublonnage validées"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Date atelier": "24/01/2026",
+            "Participants": "R. Jendoubi, Key User Achats",
+            "Décisions": "Complément coordonnées bancaires manuel"
+          }
+        ],
+        "row_count": 2
+      },
+      {
+        "name": "Chargements (Mock)",
+        "hidden": false,
+        "columns": [
+          "N° Mock",
+          "Objet",
+          "Date",
+          "Volume chargé",
+          "Taux réussite"
+        ],
+        "sample_data": [
+          {
+            "N° Mock": "Mock1",
+            "Objet": "Material Master",
+            "Date": "29/01/2026",
+            "Volume chargé": 14800,
+            "Taux réussite": "98.7%"
+          },
+          {
+            "N° Mock": "Mock1",
+            "Objet": "Vendor Master",
+            "Date": "29/01/2026",
+            "Volume chargé": 2150,
+            "Taux réussite": "97.7%"
+          },
+          {
+            "N° Mock": "Mock2",
+            "Objet": "Customer Master",
+            "Date": "13/02/2026",
+            "Volume chargé": 795,
+            "Taux réussite": "99.4%"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Résultats & qualité",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Erreurs",
+          "Sévérité",
+          "Statut correction"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Erreurs": "200 fiches en doublon",
+            "Sévérité": "Moyenne",
+            "Statut correction": "Corrigé"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Erreurs": "50 fournisseurs sans IBAN",
+            "Sévérité": "Haute",
+            "Statut correction": "En cours"
+          }
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  {
+    "phase": "Realize",
+    "file": "04_Project_Dashboard_Realize.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Realize\\04_Project_Dashboard_Realize.xlsx",
+    "sheets": [
+      {
+        "name": "Avancement dev",
+        "hidden": false,
+        "columns": [
+          "% WRICEF terminés",
+          "% config terminée"
+        ],
+        "sample_data": [
+          {
+            "% WRICEF terminés": 35,
+            "% config terminée": 60
+          }
+        ],
+        "row_count": 1
+      },
+      {
+        "name": "Budget",
+        "hidden": false,
+        "columns": [
+          "Charge planifiée",
+          "Charge réelle",
+          "Écart"
+        ],
+        "sample_data": [
+          {
+            "Charge planifiée": 510,
+            "Charge réelle": 195,
+            "Écart": 315
+          }
+        ],
+        "row_count": 1
+      },
+      {
+        "name": "KPI",
+        "hidden": false,
+        "columns": [
+          "Indicateur",
+          "Valeur",
+          "Cible",
+          "RAG"
+        ],
+        "sample_data": [
+          {
+            "Indicateur": "Taux WRICEF terminés",
+            "Valeur": "35%",
+            "Cible": "100%",
+            "RAG": "Rouge"
+          },
+          {
+            "Indicateur": "Taux d'anomalies bloquantes",
+            "Valeur": "12%",
+            "Cible": "< 5%",
+            "RAG": "Rouge"
+          },
+          {
+            "Indicateur": "Taux de config terminée",
+            "Valeur": "60%",
+            "Cible": "100%",
+            "RAG": "Orange"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Realize",
+    "file": "05_RID_Log_Realize.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Realize\\05_RID_Log_Realize.xlsx",
+    "sheets": [
+      {
+        "name": "Risques",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Impact",
+          "Probabilité",
+          "Responsable",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "R001",
+            "Description": "Disponibilité limitée des key users Coficab pour les ateliers",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "Nizar B.",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R002",
+            "Description": "Complexité du processus STO intercompany",
+            "Impact": "Moyen",
+            "Probabilité": "Élevée",
+            "Responsable": "C. Ben Ali",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R003",
+            "Description": "Qualité des données de migration insuffisante",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "R004",
+            "Description": "Retard de livraison développements ABAP ePPDS",
+            "Impact": "Élevé",
+            "Probabilité": "Faible",
+            "Responsable": "H. Ammar",
+            "Statut": "Clos"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Issues",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Priorité",
+          "Responsable",
+          "Date",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "I001",
+            "Description": "Environnement de test QAS indisponible 2 jours",
+            "Priorité": "Haute",
+            "Responsable": "Basis Team",
+            "Date": "26/10/2025",
+            "Statut": "Résolu"
+          },
+          {
+            "ID": "I002",
+            "Description": "Divergence de mapping champs fournisseurs",
+            "Priorité": "Moyenne",
+            "Responsable": "C. Ben Ali",
+            "Date": "10/11/2025",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "I003",
+            "Description": "Blocage validation SFD module SD",
+            "Priorité": "Haute",
+            "Responsable": "Y. Karray",
+            "Date": "20/11/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Décisions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Sujet",
+          "Décision prise",
+          "Décideur",
+          "Date",
+          "Impact"
+        ],
+        "sample_data": [
+          {
+            "ID": "D001",
+            "Sujet": "Choix architecture cible: React/Vite + Node/Express + SQLite",
+            "Décision prise": "Validé par Nizar B.",
+            "Décideur": "Nizar B.",
+            "Date": "06/09/2025",
+            "Impact": "Structurant pour le kit PMO local"
+          },
+          {
+            "ID": "D002",
+            "Sujet": "Gestion des gaps MM via développement Z (WRICEF)",
+            "Décision prise": "Approuvé",
+            "Décideur": "Chef de Projet Coficab",
+            "Date": "05/11/2025",
+            "Impact": "Impact charge développement"
+          },
+          {
+            "ID": "D003",
+            "Sujet": "Fréquence des recordings de sessions: hebdomadaire (lundi)",
+            "Décision prise": "Validé",
+            "Décideur": "Nizar B.",
+            "Date": "04/09/2025",
+            "Impact": "Process SharePoint"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Plan d'actions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Action",
+          "Lié à (Risque/Issue)",
+          "Responsable",
+          "Échéance",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "A001",
+            "Action": "Relancer key users pour planification ateliers",
+            "Lié à (Risque/Issue)": "R001",
+            "Responsable": "M. Wathek",
+            "Échéance": "21/09/2025",
+            "Statut": "En cours"
+          },
+          {
+            "ID": "A002",
+            "Action": "Organiser atelier de nettoyage données Vendor Master",
+            "Lié à (Risque/Issue)": "R003",
+            "Responsable": "R. Jendoubi",
+            "Échéance": "25/11/2025",
+            "Statut": "Planifié"
+          },
+          {
+            "ID": "A003",
+            "Action": "Documenter la logique STO intercompany",
+            "Lié à (Risque/Issue)": "R002",
+            "Responsable": "C. Ben Ali",
+            "Échéance": "31/10/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Deploy",
+    "file": "01_Deployment_Cutover_Workbook.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Deploy\\01_Deployment_Cutover_Workbook.xlsx",
+    "sheets": [
+      {
+        "name": "Plan de cutover",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Étape",
+          "Séquence",
+          "Responsable",
+          "Date/heure",
+          "Durée"
+        ],
+        "sample_data": [
+          {
+            "ID": "CO-01",
+            "Étape": "Gel des données legacy",
+            "Séquence": 1,
+            "Responsable": "R. Jendoubi",
+            "Date/heure": "20/03/2026 18:00",
+            "Durée": "2h"
+          },
+          {
+            "ID": "CO-02",
+            "Étape": "Migration finale Material/Vendor Master",
+            "Séquence": 2,
+            "Responsable": "R. Jendoubi",
+            "Date/heure": "20/03/2026 20:00",
+            "Durée": "6h"
+          },
+          {
+            "ID": "CO-03",
+            "Étape": "Migration stocks & en-cours",
+            "Séquence": 3,
+            "Responsable": "R. Jendoubi",
+            "Date/heure": "21/03/2026 02:00",
+            "Durée": "4h"
+          },
+          {
+            "ID": "CO-04",
+            "Étape": "Contrôles de cohérence post-migration",
+            "Séquence": 4,
+            "Responsable": "C. Ben Ali",
+            "Date/heure": "21/03/2026 06:00",
+            "Durée": "3h"
+          },
+          {
+            "ID": "CO-05",
+            "Étape": "Bascule utilisateurs sur SAP S/4HANA",
+            "Séquence": 5,
+            "Responsable": "Nizar B.",
+            "Date/heure": "21/03/2026 09:00",
+            "Durée": "1h"
+          }
+        ],
+        "row_count": 5
+      },
+      {
+        "name": "Checklist Go-Live",
+        "hidden": false,
+        "columns": [
+          "Item",
+          "Responsable",
+          "Statut",
+          "Heure validation"
+        ],
+        "sample_data": [
+          {
+            "Item": "Migration des données validée",
+            "Responsable": "R. Jendoubi",
+            "Statut": "OK",
+            "Heure validation": "06:30"
+          },
+          {
+            "Item": "Interfaces EDI opérationnelles",
+            "Responsable": "H. Ammar",
+            "Statut": "OK",
+            "Heure validation": "07:00"
+          },
+          {
+            "Item": "Accès utilisateurs testés",
+            "Responsable": "M. Wathek",
+            "Statut": "OK",
+            "Heure validation": "08:00"
+          },
+          {
+            "Item": "Support hypercare mobilisé",
+            "Responsable": "Nizar B.",
+            "Statut": "OK",
+            "Heure validation": "09:00"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Plan de rollback",
+        "hidden": false,
+        "columns": [
+          "Étape liée",
+          "Condition déclenchement",
+          "Action rollback"
+        ],
+        "sample_data": [
+          {
+            "Étape liée": "CO-02",
+            "Condition déclenchement": "Taux d'échec migration > 5%",
+            "Action rollback": "Restauration snapshot legacy ERP"
+          },
+          {
+            "Étape liée": "CO-05",
+            "Condition déclenchement": "Blocage critique accès utilisateurs",
+            "Action rollback": "Report bascule à J+1, retour environnement legacy"
+          }
+        ],
+        "row_count": 2
+      },
+      {
+        "name": "Support & hypercare",
+        "hidden": false,
+        "columns": [
+          "Contact",
+          "Rôle",
+          "Disponibilité",
+          "Canal"
+        ],
+        "sample_data": [
+          {
+            "Contact": "C. Ben Ali",
+            "Rôle": "Support MM",
+            "Disponibilité": "24/7 (J à J+3)",
+            "Canal": "Teams + téléphone"
+          },
+          {
+            "Contact": "Y. Karray",
+            "Rôle": "Support SD",
+            "Disponibilité": "8h-20h (J à J+5)",
+            "Canal": "Teams"
+          },
+          {
+            "Contact": "S. Trabelsi",
+            "Rôle": "Support FI/CO",
+            "Disponibilité": "8h-18h (J à J+5)",
+            "Canal": "Teams"
+          },
+          {
+            "Contact": "H. Ammar",
+            "Rôle": "Support technique / ABAP",
+            "Disponibilité": "24/7 (J à J+3)",
+            "Canal": "Teams + téléphone"
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Deploy",
+    "file": "02_Test_Management_Workbook_Deploy.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Deploy\\02_Test_Management_Workbook_Deploy.xlsx",
+    "sheets": [
+      {
+        "name": "UAT",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Scénario",
+          "Testeur métier",
+          "Résultat",
+          "Signoff"
+        ],
+        "sample_data": [
+          {
+            "ID": "UAT-001",
+            "Module": "MM",
+            "Scénario": "Cycle achat complet raw material",
+            "Testeur métier": "Key User Achats",
+            "Résultat": "OK",
+            "Signoff": "Signé"
+          },
+          {
+            "ID": "UAT-002",
+            "Module": "SD",
+            "Scénario": "Cycle vente export avec incoterms",
+            "Testeur métier": "Key User Ventes",
+            "Résultat": "OK",
+            "Signoff": "Signé"
+          },
+          {
+            "ID": "UAT-003",
+            "Module": "FI/CO",
+            "Scénario": "Clôture mensuelle simulée",
+            "Testeur métier": "Key User Finance",
+            "Résultat": "En cours",
+            "Signoff": "En attente"
+          },
+          {
+            "ID": "UAT-004",
+            "Module": "PP/DS (ePPDS)",
+            "Scénario": "Planification détaillée multi-plants",
+            "Testeur métier": "Key User Planification",
+            "Résultat": "KO",
+            "Signoff": "Refusé"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Régression",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Scénario",
+          "Résultat",
+          "Anomalie liée"
+        ],
+        "sample_data": [
+          {
+            "ID": "REG-001",
+            "Scénario": "Cycle Procure-to-Pay complet",
+            "Résultat": "OK",
+            "Anomalie liée": null
+          },
+          {
+            "ID": "REG-002",
+            "Scénario": "Transfert besoins vers ePPDS",
+            "Résultat": "KO",
+            "Anomalie liée": "AN-002"
+          }
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  {
+    "phase": "Deploy",
+    "file": "03_Data_Migration_Workbook_Deploy.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Deploy\\03_Data_Migration_Workbook_Deploy.xlsx",
+    "sheets": [
+      {
+        "name": "Migration finale",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Date",
+          "Volume migré",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Date": "20/03/2026",
+            "Volume migré": 15120,
+            "Statut": "Terminé"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Date": "20/03/2026",
+            "Volume migré": 2210,
+            "Statut": "Terminé"
+          },
+          {
+            "Objet": "Customer Master",
+            "Date": "20/03/2026",
+            "Volume migré": 802,
+            "Statut": "Terminé"
+          },
+          {
+            "Objet": "Stocks initiaux",
+            "Date": "21/03/2026",
+            "Volume migré": "3 plants",
+            "Statut": "Terminé"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Contrôles",
+        "hidden": false,
+        "columns": [
+          "Objet",
+          "Contrôle effectué",
+          "Résultat attendu/obtenu",
+          "Écart"
+        ],
+        "sample_data": [
+          {
+            "Objet": "Material Master",
+            "Contrôle effectué": "Comptage fiches migrées vs legacy",
+            "Résultat attendu/obtenu": "15 200 / 15 120",
+            "Écart": "-80"
+          },
+          {
+            "Objet": "Vendor Master",
+            "Contrôle effectué": "Contrôle cohérence IBAN",
+            "Résultat attendu/obtenu": "2 210 / 2 205",
+            "Écart": "-5"
+          },
+          {
+            "Objet": "Stocks initiaux",
+            "Contrôle effectué": "Valorisation stock vs inventaire physique",
+            "Résultat attendu/obtenu": "Conforme",
+            "Écart": "0"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Deploy",
+    "file": "04_Project_Dashboard_Deploy.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Deploy\\04_Project_Dashboard_Deploy.xlsx",
+    "sheets": [
+      {
+        "name": "KPI Go-Live",
+        "hidden": false,
+        "columns": [
+          "Indicateur",
+          "Valeur",
+          "Cible",
+          "RAG"
+        ],
+        "sample_data": [
+          {
+            "Indicateur": "Taux de migration réussie",
+            "Valeur": "99.4%",
+            "Cible": "≥ 98%",
+            "RAG": "Vert"
+          },
+          {
+            "Indicateur": "Taux de UAT signés",
+            "Valeur": "50%",
+            "Cible": "100%",
+            "RAG": "Rouge"
+          },
+          {
+            "Indicateur": "Nb anomalies bloquantes ouvertes",
+            "Valeur": "1",
+            "Cible": "0",
+            "RAG": "Orange"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Suivi actions critiques",
+        "hidden": false,
+        "columns": [
+          "Action",
+          "Responsable",
+          "Statut",
+          "Échéance"
+        ],
+        "sample_data": [
+          {
+            "Action": "Corriger transfert besoins vers ePPDS (AN-002)",
+            "Responsable": "H. Ammar",
+            "Statut": "En cours",
+            "Échéance": "23/03/2026"
+          },
+          {
+            "Action": "Finaliser signoff UAT FI/CO",
+            "Responsable": "S. Trabelsi",
+            "Statut": "Ouvert",
+            "Échéance": "24/03/2026"
+          }
+        ],
+        "row_count": 2
+      },
+      {
+        "name": "Décision",
+        "hidden": false,
+        "columns": [
+          "Go/No-Go",
+          "Date",
+          "Justification"
+        ],
+        "sample_data": [
+          {
+            "Go/No-Go": "Go conditionnel",
+            "Date": "24/03/2026",
+            "Justification": "Anomalie ePPDS non bloquante pour démarrage MM/SD/FI, correction en hypercare"
+          }
+        ],
+        "row_count": 1
+      }
+    ]
+  },
+  {
+    "phase": "Deploy",
+    "file": "05_RID_Log_Deploy.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Deploy\\05_RID_Log_Deploy.xlsx",
+    "sheets": [
+      {
+        "name": "Risques",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Impact",
+          "Probabilité",
+          "Responsable",
+          "Statut",
+          "Criticité Go-Live"
+        ],
+        "sample_data": [
+          {
+            "ID": "R001",
+            "Description": "Disponibilité limitée des key users Coficab pour les ateliers",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "Nizar B.",
+            "Statut": "Ouvert",
+            "Criticité Go-Live": "Non bloquant"
+          },
+          {
+            "ID": "R002",
+            "Description": "Complexité du processus STO intercompany",
+            "Impact": "Moyen",
+            "Probabilité": "Élevée",
+            "Responsable": "C. Ben Ali",
+            "Statut": "Ouvert",
+            "Criticité Go-Live": "Non bloquant"
+          },
+          {
+            "ID": "R003",
+            "Description": "Qualité des données de migration insuffisante",
+            "Impact": "Élevé",
+            "Probabilité": "Moyenne",
+            "Responsable": "R. Jendoubi",
+            "Statut": "Ouvert",
+            "Criticité Go-Live": "Non bloquant"
+          },
+          {
+            "ID": "R004",
+            "Description": "Retard de livraison développements ABAP ePPDS",
+            "Impact": "Élevé",
+            "Probabilité": "Faible",
+            "Responsable": "H. Ammar",
+            "Statut": "Clos",
+            "Criticité Go-Live": "Non bloquant"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Issues",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Description",
+          "Priorité",
+          "Responsable",
+          "Date",
+          "Statut",
+          "Criticité Go-Live"
+        ],
+        "sample_data": [
+          {
+            "ID": "I001",
+            "Description": "Environnement de test QAS indisponible 2 jours",
+            "Priorité": "Haute",
+            "Responsable": "Basis Team",
+            "Date": "26/10/2025",
+            "Statut": "Résolu",
+            "Criticité Go-Live": "Non bloquant"
+          },
+          {
+            "ID": "I002",
+            "Description": "Divergence de mapping champs fournisseurs",
+            "Priorité": "Moyenne",
+            "Responsable": "C. Ben Ali",
+            "Date": "10/11/2025",
+            "Statut": "Ouvert",
+            "Criticité Go-Live": "Non bloquant"
+          },
+          {
+            "ID": "I003",
+            "Description": "Blocage validation SFD module SD",
+            "Priorité": "Haute",
+            "Responsable": "Y. Karray",
+            "Date": "20/11/2025",
+            "Statut": "En cours",
+            "Criticité Go-Live": "Non bloquant"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Décisions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Sujet",
+          "Décision prise",
+          "Décideur",
+          "Date",
+          "Impact"
+        ],
+        "sample_data": [
+          {
+            "ID": "D001",
+            "Sujet": "Choix architecture cible: React/Vite + Node/Express + SQLite",
+            "Décision prise": "Validé par Nizar B.",
+            "Décideur": "Nizar B.",
+            "Date": "06/09/2025",
+            "Impact": "Structurant pour le kit PMO local"
+          },
+          {
+            "ID": "D002",
+            "Sujet": "Gestion des gaps MM via développement Z (WRICEF)",
+            "Décision prise": "Approuvé",
+            "Décideur": "Chef de Projet Coficab",
+            "Date": "05/11/2025",
+            "Impact": "Impact charge développement"
+          },
+          {
+            "ID": "D003",
+            "Sujet": "Fréquence des recordings de sessions: hebdomadaire (lundi)",
+            "Décision prise": "Validé",
+            "Décideur": "Nizar B.",
+            "Date": "04/09/2025",
+            "Impact": "Process SharePoint"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Plan d'actions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Action",
+          "Lié à (Risque/Issue)",
+          "Responsable",
+          "Échéance",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "A001",
+            "Action": "Relancer key users pour planification ateliers",
+            "Lié à (Risque/Issue)": "R001",
+            "Responsable": "M. Wathek",
+            "Échéance": "21/09/2025",
+            "Statut": "En cours"
+          },
+          {
+            "ID": "A002",
+            "Action": "Organiser atelier de nettoyage données Vendor Master",
+            "Lié à (Risque/Issue)": "R003",
+            "Responsable": "R. Jendoubi",
+            "Échéance": "25/11/2025",
+            "Statut": "Planifié"
+          },
+          {
+            "ID": "A003",
+            "Action": "Documenter la logique STO intercompany",
+            "Lié à (Risque/Issue)": "R002",
+            "Responsable": "C. Ben Ali",
+            "Échéance": "31/10/2025",
+            "Statut": "En cours"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Run",
+    "file": "01_Hypercare_Support_Tracker.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Run\\01_Hypercare_Support_Tracker.xlsx",
+    "sheets": [
+      {
+        "name": "Tickets-Incidents",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Module",
+          "Priorité",
+          "SLA",
+          "Date ouverture/résolution",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "TCK-001",
+            "Module": "MM",
+            "Priorité": "P2",
+            "SLA": "4h",
+            "Date ouverture/résolution": "26/03/2026 / 26/03/2026",
+            "Statut": "Résolu"
+          },
+          {
+            "ID": "TCK-002",
+            "Module": "PP/DS (ePPDS)",
+            "Priorité": "P1",
+            "SLA": "2h",
+            "Date ouverture/résolution": "27/03/2026 / 28/03/2026",
+            "Statut": "Résolu"
+          },
+          {
+            "ID": "TCK-003",
+            "Module": "SD",
+            "Priorité": "P3",
+            "SLA": "24h",
+            "Date ouverture/résolution": "29/03/2026 / -",
+            "Statut": "Ouvert"
+          },
+          {
+            "ID": "TCK-004",
+            "Module": "FI/CO",
+            "Priorité": "P2",
+            "SLA": "4h",
+            "Date ouverture/résolution": "30/03/2026 / 31/03/2026",
+            "Statut": "Résolu"
+          }
+        ],
+        "row_count": 4
+      },
+      {
+        "name": "Suivi SLA",
+        "hidden": false,
+        "columns": [
+          "Ticket lié",
+          "Délai cible",
+          "Délai réel",
+          "Respecté (O/N)"
+        ],
+        "sample_data": [
+          {
+            "Ticket lié": "TCK-001",
+            "Délai cible": "4h",
+            "Délai réel": "3h",
+            "Respecté (O/N)": "O"
+          },
+          {
+            "Ticket lié": "TCK-002",
+            "Délai cible": "2h",
+            "Délai réel": "5h",
+            "Respecté (O/N)": "N"
+          },
+          {
+            "Ticket lié": "TCK-004",
+            "Délai cible": "4h",
+            "Délai réel": "2h",
+            "Respecté (O/N)": "O"
+          }
+        ],
+        "row_count": 3
+      }
+    ]
+  },
+  {
+    "phase": "Run",
+    "file": "02_Continuous_Improvement_Register.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Run\\02_Continuous_Improvement_Register.xlsx",
+    "sheets": [
+      {
+        "name": "Backlog évolutions",
+        "hidden": false,
+        "columns": [
+          "ID",
+          "Demandeur",
+          "Description",
+          "Module",
+          "Priorité",
+          "Statut"
+        ],
+        "sample_data": [
+          {
+            "ID": "EVO-001",
+            "Demandeur": "Key User Achats",
+            "Description": "Ajout champ personnalisé Material Master",
+            "Module": "MM",
+            "Priorité": "Moyenne",
+            "Statut": "Backlog"
+          },
+          {
+            "ID": "EVO-002",
+            "Demandeur": "Key User Planification",
+            "Description": "Optimisation algorithme ePPDS multi-plants",
+            "Module": "PP/DS (ePPDS)",
+            "Priorité": "Haute",
+            "Statut": "En analyse"
+          },
+          {
+            "ID": "EVO-003",
+            "Demandeur": "Key User Finance",
+            "Description": "Nouveau rapport analytique CO",
+            "Module": "FI/CO",
+            "Priorité": "Basse",
+            "Statut": "Backlog"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Suivi livraison",
+        "hidden": false,
+        "columns": [
+          "Évolution liée",
+          "Date cible",
+          "Date livrée"
+        ],
+        "sample_data": [
+          {
+            "Évolution liée": "EVO-001",
+            "Date cible": "29/04/2026",
+            "Date livrée": null
+          },
+          {
+            "Évolution liée": "EVO-002",
+            "Date cible": "19/04/2026",
+            "Date livrée": null
+          }
+        ],
+        "row_count": 2
+      }
+    ]
+  },
+  {
+    "phase": "Run",
+    "file": "03_KPI_Operations_Dashboard.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Run\\03_KPI_Operations_Dashboard.xlsx",
+    "sheets": [
+      {
+        "name": "Disponibilité",
+        "hidden": false,
+        "columns": [
+          "Période",
+          "Taux disponibilité",
+          "Cible"
+        ],
+        "sample_data": [
+          {
+            "Période": "Semaine 1 post Go-Live",
+            "Taux disponibilité": "99.2%",
+            "Cible": "≥ 99%"
+          },
+          {
+            "Période": "Semaine 2 post Go-Live",
+            "Taux disponibilité": "99.6%",
+            "Cible": "≥ 99%"
+          }
+        ],
+        "row_count": 2
+      },
+      {
+        "name": "Incidents",
+        "hidden": false,
+        "columns": [
+          "Période",
+          "Nb tickets",
+          "Nb P1/P2/P3"
+        ],
+        "sample_data": [
+          {
+            "Période": "Semaine 1 post Go-Live",
+            "Nb tickets": 12,
+            "Nb P1/P2/P3": "2/6/4"
+          },
+          {
+            "Période": "Semaine 2 post Go-Live",
+            "Nb tickets": 7,
+            "Nb P1/P2/P3": "0/3/4"
+          }
+        ],
+        "row_count": 2
+      },
+      {
+        "name": "Adoption utilisateurs",
+        "hidden": false,
+        "columns": [
+          "Module",
+          "Nb utilisateurs actifs",
+          "Taux adoption"
+        ],
+        "sample_data": [
+          {
+            "Module": "MM",
+            "Nb utilisateurs actifs": 45,
+            "Taux adoption": "92%"
+          },
+          {
+            "Module": "SD",
+            "Nb utilisateurs actifs": 30,
+            "Taux adoption": "85%"
+          },
+          {
+            "Module": "FI/CO",
+            "Nb utilisateurs actifs": 25,
+            "Taux adoption": "95%"
+          },
+          {
+            "Module": "PP/DS (ePPDS)",
+            "Nb utilisateurs actifs": 12,
+            "Taux adoption": "60%"
+          }
+        ],
+        "row_count": 4
+      }
+    ]
+  },
+  {
+    "phase": "Run",
+    "file": "04_Knowledge_Base_Lessons_Learned.xlsx",
+    "file_path": "c:\\Users\\wathe\\Desktop\\projectkiro\\Run\\04_Knowledge_Base_Lessons_Learned.xlsx",
+    "sheets": [
+      {
+        "name": "Bonnes pratiques",
+        "hidden": false,
+        "columns": [
+          "Thème",
+          "Description",
+          "Contexte",
+          "Auteur"
+        ],
+        "sample_data": [
+          {
+            "Thème": "Gouvernance",
+            "Description": "Réunion PMO hebdomadaire dédiée à la mise à jour des registres",
+            "Contexte": "Phase Prepare/Explore",
+            "Auteur": "M. Wathek"
+          },
+          {
+            "Thème": "Data Migration",
+            "Description": "Impliquer les Key Users tôt dans le nettoyage des données",
+            "Contexte": "Phase Explore/Realize",
+            "Auteur": "R. Jendoubi"
+          },
+          {
+            "Thème": "Tests",
+            "Description": "Prioriser les tests d'intégration bout en bout avant l'UAT",
+            "Contexte": "Phase Realize",
+            "Auteur": "C. Ben Ali"
+          }
+        ],
+        "row_count": 3
+      },
+      {
+        "name": "Retours d'expérience",
+        "hidden": false,
+        "columns": [
+          "Problème rencontré",
+          "Solution appliquée",
+          "Recommandation"
+        ],
+        "sample_data": [
+          {
+            "Problème rencontré": "Divergence de mapping fournisseurs entre équipes",
+            "Solution appliquée": "Atelier de convergence dédié avec Key Users",
+            "Recommandation": "Cadrer le mapping dès le premier atelier Explore"
+          },
+          {
+            "Problème rencontré": "Anomalie bloquante ePPDS découverte tardivement (UAT)",
+            "Solution appliquée": "Go conditionnel avec correction en hypercare",
+            "Recommandation": "Intégrer un test spécifique ePPDS dès Realize"
+          }
+        ],
+        "row_count": 2
+      }
+    ]
+  }
+]
