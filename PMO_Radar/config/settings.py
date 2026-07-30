@@ -14,7 +14,10 @@ LOGS_DIR = BASE_DIR / "logs"
 TEMPLATES_DIR = BASE_DIR / "templates"
 
 # Source Excel files (Single Source of Truth)
-SOURCE_EXCEL_ROOT = Path(r"C:\Users\wathe\Desktop\projectkiro")
+# Portable : utilise PROJECTKIRO_ROOT si defini sur cette machine,
+# sinon suppose que le dossier "projectkiro" est le parent de PMO_Radar
+# (meme convention que dans analyze_excel.py).
+SOURCE_EXCEL_ROOT = Path(os.getenv("PROJECTKIRO_ROOT", str(BASE_DIR.parent)))
 
 PHASE_DIRS = {
     "PREPARE":  SOURCE_EXCEL_ROOT / "Prepare",
