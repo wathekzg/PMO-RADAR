@@ -21,17 +21,18 @@ from backend.database.engine import Base
 # ─────────────────────────────────────────────────────────────────────────────
 class Project(Base):
     __tablename__ = "projects"
-    id            = Column(Integer, primary_key=True, index=True)
-    nom           = Column(String(200), nullable=False)
-    client        = Column(String(200))
-    chef_projet   = Column(String(200))
-    date_debut    = Column(String(20))
-    date_fin      = Column(String(20))
-    type_projet   = Column(String(100))
-    sap_module    = Column(String(200))
-    created_at    = Column(DateTime, default=datetime.utcnow)
-    updated_at    = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    kpi_snapshots = relationship("KPISnapshot", back_populates="project", cascade="all, delete-orphan")
+    id              = Column(Integer, primary_key=True, index=True)
+    nom             = Column(String(200), nullable=False)
+    client          = Column(String(200))
+    chef_projet     = Column(String(200))
+    date_debut      = Column(String(20))
+    date_fin        = Column(String(20))
+    type_projet     = Column(String(100))
+    sap_module      = Column(String(200))
+    timeline_entity = Column(String(200))  # entité choisie par l'utilisateur dans "Project Plan" (ex: "COFICAB INDIA")
+    created_at      = Column(DateTime, default=datetime.utcnow)
+    updated_at      = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    kpi_snapshots   = relationship("KPISnapshot", back_populates="project", cascade="all, delete-orphan")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -81,17 +82,40 @@ class Staffing(Base):
 # ─────────────────────────────────────────────────────────────────────────────
 # PREPARE — Master Project Plan
 # ─────────────────────────────────────────────────────────────────────────────
-class MacroPlanning(Base):
-    __tablename__ = "macro_planning"
+class ProjectPlanItem(Base):
+    """
+    Ligne issue de l'onglet "Project Plan" (planning détaillé avec sous-tâches et % avancement).
+    task=None -> ligne de synthèse d'une phase (Niveau 1, ex: "Fit to Coremodel").
+    task rempli -> sous-tâche de cette phase (Niveau 2, ex: "Conduct Fit-to-Template workshops").
+    """
+    __tablename__ = "project_plan_items"
     id          = Column(Integer, primary_key=True, index=True)
     project_id  = Column(Integer, ForeignKey("projects.id"))
-    tache_jalon = Column(String(300))
-    phase       = Column(String(100))
+    entity      = Column(String(200))   # bloc entité matché dans le fichier (ex: "COFICAB INDIA")
+    phase       = Column(String(150))   # ex: "Project Preparation", "Fit to Coremodel"
+    task        = Column(String(300))   # None = ligne de synthèse de la phase
+    ordre       = Column(Integer)
     date_debut  = Column(String(20))
     date_fin    = Column(String(20))
-    statut      = Column(String(100))
+    progression = Column(Float)         # 0-100
     source_file = Column(String(500))
     synced_at   = Column(DateTime, default=datetime.utcnow)
+
+
+class MacroPlanning(Base):
+    __tablename__ = "macro_planning"
+    id           = Column(Integer, primary_key=True, index=True)
+    project_id   = Column(Integer, ForeignKey("projects.id"))
+    ordre        = Column(Integer)          # ordre d'affichage (colonne "Ordre" du template)
+    tache_jalon  = Column(String(300))
+    phase        = Column(String(100))      # code standard SAP Activate: PREPARE/EXPLORE/REALIZE/DEPLOY/RUN
+    niveau       = Column(Integer)          # 1 = ligne "phase" affichée dans la timeline, 2 = sous-tâche
+    date_debut   = Column(String(20))
+    date_fin     = Column(String(20))
+    progression  = Column(Float)            # 0-100, colonne "Progression (%)" du template
+    statut       = Column(String(100))
+    source_file  = Column(String(500))
+    synced_at    = Column(DateTime, default=datetime.utcnow)
 
 
 class PlanDeCharge(Base):

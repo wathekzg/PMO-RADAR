@@ -148,6 +148,23 @@ class SyncResult(BaseModel):
     message: str
 
 
+# ── Project Timeline (arborescence Phase -> sous-tâches, onglet "Project Plan") ──
+
+class TimelineTaskOut(BaseModel):
+    label: str
+    start: Optional[str] = None
+    end: Optional[str] = None
+    progress: Optional[float] = None
+
+
+class TimelineTreePhaseOut(BaseModel):
+    label: str
+    start: str
+    end: str
+    progress: Optional[float] = None
+    tasks: List[TimelineTaskOut] = []
+
+
 class DashboardSummary(BaseModel):
     project: ProjectOut
     programme_health_index: float
@@ -159,3 +176,10 @@ class DashboardSummary(BaseModel):
     test_pass_rate: Optional[float] = None
     migration_success_rate: Optional[float] = None
     user_adoption: Optional[float] = None
+    project_timeline_tree: List[TimelineTreePhaseOut] = []
+    project_timeline_entities: List[str] = []       # entités disponibles dans le fichier Excel
+    project_timeline_entity: Optional[str] = None   # entité actuellement affichée (None = à choisir)
+
+
+class TimelineEntitySelect(BaseModel):
+    entity: str

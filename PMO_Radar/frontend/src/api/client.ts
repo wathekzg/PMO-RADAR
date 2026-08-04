@@ -31,11 +31,22 @@ export interface AlertItem {
   created_at: string; resolved_at?: string;
 }
 
+export interface TimelineTask {
+  label: string; start: string | null; end: string | null; progress: number | null;
+}
+
+export interface TimelineTreePhase {
+  label: string; start: string; end: string; progress: number | null; tasks: TimelineTask[];
+}
+
 export interface DashboardSummary {
   project: Project; programme_health_index: number; kpis: KPI[];
   unread_alerts: number; critical_risks: number; open_issues: number;
   planning_adherence?: number; test_pass_rate?: number;
   migration_success_rate?: number; user_adoption?: number;
+  project_timeline_tree?: TimelineTreePhase[];
+  project_timeline_entities?: string[];   // entités disponibles (ex: ["COFICAB EGYPT","COFICAB INDIA",...])
+  project_timeline_entity?: string | null; // entité actuellement affichée (null = à choisir)
 }
 
 export interface Risk {
@@ -92,3 +103,5 @@ export const fetchTickets       = () =>
   api.get(`/projects/${PID}/tickets`).then(r => r.data);
 export const syncProject        = () =>
   api.post(`/projects/${PID}/sync`).then(r => r.data);
+export const setTimelineEntity  = (entity: string) =>
+  api.post(`/projects/${PID}/timeline-entity`, { entity }).then(r => r.data);

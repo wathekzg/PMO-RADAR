@@ -1,21 +1,28 @@
 import React from "react";
 import { Grid, Box, Typography, Paper, Chip, CircularProgress } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { fetchDashboard } from "../api/client";
+import { fetchDashboard, setTimelineEntity } from "../api/client";
 import { KPICard } from "../components/kpi/KPICard";
 import { KPIRadarChart } from "../components/charts/KPIRadarChart";
 import { RAGBarChart } from "../components/charts/RAGBarChart";
 import { PhasePieChart } from "../components/charts/PhasePieChart";
+import { ProjectTimelineTree } from "../components/dashboard/ProjectTimelineTree";
 import { RAG_COLORS } from "../theme/theme";
 
 const PHI_COLOR = (v: number) => v >= 75 ? RAG_COLORS.Vert : v >= 55 ? RAG_COLORS.Orange : RAG_COLORS.Rouge;
 
 export const ExecutiveDashboard: React.FC = () => {
+  const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["dashboard"],
     queryFn: fetchDashboard,
     refetchInterval: 30_000,
+  });
+
+  const selectEntityMutation = useMutation({
+    mutationFn: (entity: string) => setTimelineEntity(entity),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["dashboard"] }),
   });
 
   if (isLoading) return <Box display="flex" alignItems="center" justifyContent="center" height="60vh"><CircularProgress /></Box>;
@@ -26,6 +33,11 @@ export const ExecutiveDashboard: React.FC = () => {
     "workshop_progress","wricef_progress","test_pass_rate","migration_success_rate",
     "uat_signoff_rate","user_adoption","programme_health_index"].includes(k.kpi_id));
 
+  // data.project_timeline_tree doit être exposé par l'API : arbre Phase -> sous-tâches
+  // construit depuis l'onglet "Project Plan" du fichier Excel (voir timeline_tree_service.py).
+  // Si absent, ProjectTimelineTree affiche un état vide invitant à importer le planning.
+  const timelineTree = data.project_timeline_tree ?? [];
+
   return (
     <Box>
       {/* Header */}
@@ -33,6 +45,15 @@ export const ExecutiveDashboard: React.FC = () => {
         <Typography variant="h2" gutterBottom>Executive Dashboard</Typography>
         <Typography variant="body2" color="text.secondary">{data.project.nom} · {data.project.client}</Typography>
       </Box>
+
+      {/* Project Timeline */}
+      <ProjectTimelineTree
+        phases={timelineTree}
+        entities={data.project_timeline_entities ?? []}
+        selectedEntity={data.project_timeline_entity ?? null}
+        onSelectEntity={(entity) => selectEntityMutation.mutate(entity)}
+        isSelecting={selectEntityMutation.isPending}
+      />
 
       {/* Programme Health Index */}
       <Paper sx={{ p: 3, mb: 3, background: `linear-gradient(135deg, ${PHI_COLOR(phi)}12, ${PHI_COLOR(phi)}06)`,

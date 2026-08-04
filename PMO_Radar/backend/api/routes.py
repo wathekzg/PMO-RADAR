@@ -20,12 +20,15 @@ from backend.models.base_models import (
 from backend.api.schemas import (
     ProjectCreate, ProjectOut, KPIOut, AlertOut, RisqueOut, IssueOut,
     WorkshopOut, FitGapOut, WRICEFOut, TestCaseOut, MacroPlanningOut,
-    SupportTicketOut, SyncResult, DashboardSummary,
+    SupportTicketOut, SyncResult, DashboardSummary, TimelineEntitySelect,
 )
 from backend.excel.parser import sync_all_phases
 from backend.kpi.engine import recalculate_all_kpis
 from backend.alerts.engine import process_alerts
 from backend.services.watcher import subscribe_sse, unsubscribe_sse
+from backend.services.timeline_tree_service import (
+    get_project_timeline_tree, get_available_entities, get_selected_entity, set_selected_entity,
+)
 
 router = APIRouter()
 log = logging.getLogger(__name__)
@@ -110,6 +113,7 @@ def get_dashboard(project_id: int, db: Session = Depends(get_db)):
         ~Risque.statut.in_(["Clos", "Résolu"])).count()
     o_issues = db.query(Issue).filter(Issue.project_id == project_id).filter(
         ~Issue.statut.in_(["Résolu", "Clos"])).count()
+    selected_entity = get_selected_entity(db, project_id)
     return DashboardSummary(
         project=ProjectOut.model_validate(p),
         programme_health_index=kpi_map.get("programme_health_index", 0.0),
@@ -119,7 +123,20 @@ def get_dashboard(project_id: int, db: Session = Depends(get_db)):
         test_pass_rate=kpi_map.get("test_pass_rate"),
         migration_success_rate=kpi_map.get("migration_success_rate"),
         user_adoption=kpi_map.get("user_adoption"),
+        project_timeline_tree=get_project_timeline_tree(db, project_id, entity=selected_entity),
+        project_timeline_entities=get_available_entities(db, project_id),
+        project_timeline_entity=selected_entity,
     )
+
+
+@router.post("/projects/{project_id}/timeline-entity")
+def select_timeline_entity(project_id: int, payload: TimelineEntitySelect, db: Session = Depends(get_db)):
+    """Change l'entité (pays/filiale) affichée dans la timeline du dashboard pour ce projet."""
+    try:
+        set_selected_entity(db, project_id, payload.entity)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    return {"ok": True, "entity": payload.entity}
 
 
 # ── Alerts ────────────────────────────────────────────────────────────────────

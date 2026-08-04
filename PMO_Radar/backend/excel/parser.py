@@ -99,16 +99,133 @@ def parse_pmp(db: Session, path: Path, project_id: int):
             for _, r in df.iterrows()], src)
 
 
+def parse_project_plan(db: Session, path: Path, project_id: int):
+    """
+    Parse l'onglet "Project Plan" : planning détaillé multi-entités avec
+    hiérarchie Phase -> sous-tâches (RACI + Start/End date + Progress).
+    Stocke TOUTES les entités trouvées (tag `entity`) — c'est à l'utilisateur
+    de choisir, côté dashboard, quelle entité afficher (menu déroulant),
+    plutôt que de deviner automatiquement.
+    """
+    import openpyxl
+    from backend.models.base_models import ProjectPlanItem
+
+    src = str(path)
+    try:
+        wb = openpyxl.load_workbook(path, data_only=True)
+    except Exception as e:
+        log.warning(f"Cannot open {path.name} for Project Plan parsing: {e}")
+        return
+    if "Project Plan" not in wb.sheetnames:
+        return
+    ws = wb["Project Plan"]
+
+    # Localise la ligne d'en-tête (contient "Start date") pour démarrer la lecture juste après
+    header_row = None
+    for row in ws.iter_rows(min_row=1, max_row=min(10, ws.max_row)):
+        for cell in row:
+            if isinstance(cell.value, str) and "start date" in cell.value.lower():
+                header_row = cell.row
+                break
+        if header_row:
+            break
+    if header_row is None:
+        log.warning(f"'Project Plan' sheet in {path.name}: en-tête introuvable (colonne 'Start date').")
+        return
+
+    # ── 1. Découpe brute en blocs "entité -> phases -> tâches" ─────────────
+    blocks: dict[str, list[dict]] = {}
+    current_entity = None
+    current_phase = None
+    ordre = 0
+
+    for row in ws.iter_rows(min_row=header_row + 1, max_row=ws.max_row, max_col=6, values_only=True):
+        a, b, c, d, e, f = row
+        if a is None:
+            continue
+        a = str(a).strip()
+        has_dates = d is not None and e is not None
+        has_raci = b is not None or c is not None
+
+        if not has_dates and not has_raci:
+            # ligne "entité" (ex: "COFICAB INDIA")
+            current_entity = a
+            current_phase = None
+            blocks.setdefault(current_entity, [])
+            continue
+
+        if current_entity is None:
+            continue  # ligne orpheline avant toute entité déclarée : on ignore
+
+        ordre += 1
+        progression = None
+        if f is not None:
+            try:
+                progression = round(float(f) * 100, 1)
+            except (ValueError, TypeError):
+                progression = None
+
+        if has_dates and not has_raci:
+            # ligne "phase" de synthèse
+            current_phase = a
+            blocks[current_entity].append({
+                "phase": current_phase, "task": None, "ordre": ordre,
+                "date_debut": d, "date_fin": e, "progression": None,
+            })
+        else:
+            # ligne "tâche" détaillée, rattachée à la dernière phase vue
+            blocks[current_entity].append({
+                "phase": current_phase or "Non classé", "task": a, "ordre": ordre,
+                "date_debut": d, "date_fin": e, "progression": progression,
+            })
+
+    if not blocks:
+        return
+
+    # ── 2. Calcule la progression des lignes "phase" = moyenne de ses sous-tâches ──
+    def _fmt_date(v):
+        if v is None:
+            return None
+        try:
+            return v.strftime("%d/%m/%Y")
+        except AttributeError:
+            return str(v)
+
+    items = []
+    for entity, rows in blocks.items():
+        by_phase_tasks: dict[str, list[float]] = {}
+        for r in rows:
+            if r["task"] is not None and r["progression"] is not None:
+                by_phase_tasks.setdefault(r["phase"], []).append(r["progression"])
+
+        for r in rows:
+            progression = r["progression"]
+            if r["task"] is None:
+                task_scores = by_phase_tasks.get(r["phase"])
+                if task_scores:
+                    progression = round(sum(task_scores) / len(task_scores), 1)
+            items.append(ProjectPlanItem(
+                entity=entity, phase=r["phase"], task=r["task"], ordre=r["ordre"],
+                date_debut=_fmt_date(r["date_debut"]), date_fin=_fmt_date(r["date_fin"]),
+                progression=progression,
+            ))
+
+    _upsert_bulk(db, ProjectPlanItem, project_id, "PREPARE", items, src)
+
+
 def parse_master_plan(db: Session, path: Path, project_id: int):
     from backend.models.base_models import MacroPlanning, PlanDeCharge
     src = str(path)
     df = _read_sheet(path, "Macro-planning")
     if df is not None:
         _upsert_bulk(db, MacroPlanning, project_id, "PREPARE", [
-            MacroPlanning(tache_jalon=_safe_str(r.get("Tâche/Jalon")),
+            MacroPlanning(ordre=_safe_int(r.get("Ordre")),
+                          tache_jalon=_safe_str(r.get("Tâche/Jalon")),
                           phase=_safe_str(r.get("Phase")),
+                          niveau=_safe_int(r.get("Niveau")),
                           date_debut=_safe_str(r.get("Date début")),
                           date_fin=_safe_str(r.get("Date fin")),
+                          progression=_safe_float(r.get("Progression (%)")),
                           statut=_safe_str(r.get("Statut")))
             for _, r in df.iterrows()], src)
     df = _read_sheet(path, "Plan de charge")
@@ -119,6 +236,8 @@ def parse_master_plan(db: Session, path: Path, project_id: int):
                          charge_planifiee_jh=_safe_float(r.get("Charge planifiée (j/h)")),
                          charge_reelle_jh=_safe_float(r.get("Charge réelle (j/h)")))
             for _, r in df.iterrows()], src)
+    # Planning détaillé hiérarchique (onglet "Project Plan", si présent dans le même classeur)
+    parse_project_plan(db, path, project_id)
 
 
 def parse_rid_log(db: Session, path: Path, project_id: int, phase: str):
