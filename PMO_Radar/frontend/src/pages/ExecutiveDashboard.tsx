@@ -8,6 +8,7 @@ import { KPIRadarChart } from "../components/charts/KPIRadarChart";
 import { RAGBarChart } from "../components/charts/RAGBarChart";
 import { PhasePieChart } from "../components/charts/PhasePieChart";
 import { ProjectTimelineTree } from "../components/dashboard/ProjectTimelineTree";
+import { AlertsBell } from "../components/dashboard/AlertsBell";
 import { RAG_COLORS } from "../theme/theme";
 
 const PHI_COLOR = (v: number) => v >= 75 ? RAG_COLORS.Vert : v >= 55 ? RAG_COLORS.Orange : RAG_COLORS.Rouge;
@@ -41,9 +42,12 @@ export const ExecutiveDashboard: React.FC = () => {
   return (
     <Box>
       {/* Header */}
-      <Box mb={3}>
-        <Typography variant="h2" gutterBottom>Executive Dashboard</Typography>
-        <Typography variant="body2" color="text.secondary">{data.project.nom} · {data.project.client}</Typography>
+      <Box mb={3} display="flex" alignItems="flex-start" justifyContent="space-between">
+        <Box>
+          <Typography variant="h2" gutterBottom>Executive Dashboard</Typography>
+          <Typography variant="body2" color="text.secondary">{data.project.nom} · {data.project.client}</Typography>
+        </Box>
+        <AlertsBell />
       </Box>
 
       {/* Project Timeline */}
