@@ -12,6 +12,27 @@ const ST_COLOR: Record<string, string> = {
   "Planifié": "#6B46C1", "Non démarré": "#94A3B8",
 };
 
+// Parse une date "JJ/MM/AAAA" (format renvoyé par l'API depuis parser.py) en Date JS.
+// Retourne null si la valeur est absente ou dans un format inattendu.
+function parseDate(raw?: string | null): Date | null {
+  if (!raw) return null;
+  const m = raw.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (!m) return null;
+  const [, d, mo, y] = m;
+  return new Date(Number(y), Number(mo) - 1, Number(d));
+}
+
+// Une tâche est "en retard" si elle n'est pas Terminée ET que sa Date fin est déjà passée
+// (même règle que le calcul du KPI Planning Adherence côté backend).
+function isOverdue(t: any): boolean {
+  if ((t.statut || "").trim() === "Terminé") return false;
+  const end = parseDate(t.date_fin);
+  if (!end) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return end < today;
+}
+
 const columns: GridColDef[] = [
   { field: "tache_jalon", headerName: "Tâche / Jalon", flex: 1, minWidth: 200 },
   { field: "phase",       headerName: "Phase",  width: 100 },
@@ -23,6 +44,12 @@ const columns: GridColDef[] = [
             sx={{ bgcolor: (ST_COLOR[p.value] || "#94A3B8") + "20",
                   color: ST_COLOR[p.value] || "#94A3B8" }} />
     )},
+  { field: "retard", headerName: "Retard", width: 100,
+    valueGetter: (_, row) => isOverdue(row) ? "En retard" : "—",
+    renderCell: p => p.value === "En retard"
+      ? <Chip label="En retard" size="small" sx={{ bgcolor: "#DC262620", color: "#DC2626" }} />
+      : <Typography variant="caption" color="text.secondary">—</Typography>,
+  },
 ];
 
 export const PlanningDashboard: React.FC = () => {
@@ -53,7 +80,7 @@ export const PlanningDashboard: React.FC = () => {
         {[
           { label: "Total jalons",  value: tasks.length },
           { label: "Terminés",      value: tasks.filter((t: any) => t.statut === "Terminé").length },
-          { label: "En retard",     value: tasks.filter((t: any) => t.statut === "En cours").length },
+          { label: "En retard",     value: tasks.filter((t: any) => isOverdue(t)).length },
         ].map(s => (
           <Grid item xs={6} sm={3} key={s.label}>
             <Paper sx={{ p: 2, textAlign: "center" }}>
