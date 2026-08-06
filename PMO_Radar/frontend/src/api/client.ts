@@ -21,7 +21,7 @@ export interface Project {
 export interface KPI {
   id: number; project_id: number; phase?: string; kpi_id: string;
   kpi_name: string; category: string; value: number; unit: string;
-  rag: "Vert" | "Orange" | "Rouge"; computed_at: string;
+  rag: "Vert" | "Orange" | "Rouge" | "Jaune" | "Blanc"; computed_at: string;
 }
 
 export interface AlertItem {

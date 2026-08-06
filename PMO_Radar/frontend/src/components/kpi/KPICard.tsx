@@ -8,6 +8,8 @@ const RAG_BG: Record<string, string> = {
   Vert:   "rgba(22,163,74,0.07)",
   Orange: "rgba(217,119,6,0.07)",
   Rouge:  "rgba(220,38,38,0.07)",
+  Jaune:  "rgba(234,179,8,0.07)",
+  Blanc:  "rgba(226,232,240,0.06)",
 };
 
 export const KPICard: React.FC<{ kpi: KPI }> = ({ kpi }) => {

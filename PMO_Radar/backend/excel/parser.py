@@ -40,6 +40,24 @@ def _safe_int(val) -> Optional[int]:
     return int(f) if f is not None else None
 
 
+def _safe_date_str(val) -> Optional[str]:
+    """
+    Normalise n'importe quelle représentation Excel d'une date vers 'JJ/MM/AAAA' :
+    - cellule Excel formatée en texte "01/08/2026"           -> "01/08/2026"
+    - cellule Excel réellement typée date, lue par pandas
+      (dtype=str) sous la forme "2026-08-01 00:00:00"        -> "01/08/2026"
+    Sans cette normalisation, les deux formats coexistent en base et cassent
+    la comparaison de dates (ex: détection de retard dans le calcul des KPIs).
+    """
+    s = _safe_str(val)
+    if not s:
+        return None
+    ts = pd.to_datetime(s, dayfirst=True, errors="coerce")
+    if pd.isna(ts):
+        return s  # valeur non reconnaissable comme date : on la garde telle quelle
+    return ts.strftime("%d/%m/%Y")
+
+
 def _read_sheet(path: Path, sheet_name: str) -> Optional[pd.DataFrame]:
     try:
         df = pd.read_excel(path, sheet_name=sheet_name, header=0, dtype=str)
@@ -223,11 +241,11 @@ def parse_master_plan(db: Session, path: Path, project_id: int):
                           tache_jalon=_safe_str(r.get("Tâche/Jalon")),
                           phase=_safe_str(r.get("Phase")),
                           niveau=_safe_int(r.get("Niveau")),
-                          date_debut=_safe_str(r.get("Date début")),
-                          date_fin=_safe_str(r.get("Date fin")),
+                          date_debut=_safe_date_str(r.get("Date début")),
+                          date_fin=_safe_date_str(r.get("Date fin")),
                           progression=_safe_float(r.get("Progression (%)")),
                           statut=_safe_str(r.get("Statut")))
-            for _, r in df.iterrows()], src)
+            for _, r in df.iterrows() if _safe_str(r.get("Tâche/Jalon"))], src)
     df = _read_sheet(path, "Plan de charge")
     if df is not None:
         _upsert_bulk(db, PlanDeCharge, project_id, "PREPARE", [
@@ -613,8 +631,45 @@ def sync_file(db: Session, path: Path, project_id: int) -> bool:
     return False
 
 
+def _cleanup_orphaned_rows(db: Session, project_id: int, synced_sources: set) -> int:
+    """
+    Purge automatiquement, pour ce projet, toute ligne dont le source_file ne
+    correspond à aucun fichier Excel réellement synchronisé lors de ce run
+    (fichier renommé/supprimé, ou données orphelines insérées hors du flux
+    normal de sync, ex: données de démo/seed avec un source_file différent
+    ou NULL). Remplace le besoin de nettoyer la base manuellement.
+
+    N'est appelé qu'après un sync COMPLET (sync_all_phases) — jamais après un
+    sync d'un seul fichier (watcher), sinon on supprimerait à tort les données
+    de tous les autres fichiers non touchés par ce run partiel.
+    """
+    from backend.models.base_models import Base
+    total = 0
+    for mapper in Base.registry.mappers:
+        model = mapper.class_
+        cols = {c.name for c in mapper.columns}
+        if "project_id" not in cols or "source_file" not in cols:
+            continue
+        q = db.query(model).filter(model.project_id == project_id)
+        if synced_sources:
+            q = q.filter(
+                ~model.source_file.in_(synced_sources) | model.source_file.is_(None)
+            )
+        else:
+            # aucun fichier synchronisé ce run (dossiers vides) : on ne touche
+            # qu'aux lignes déjà orphelines (source_file NULL), jamais à tout.
+            q = q.filter(model.source_file.is_(None))
+        n = q.delete(synchronize_session=False)
+        total += n
+    if total:
+        db.commit()
+        log.info(f"Cleanup: {total} lignes orphelines supprimées (fichiers absents/renommés/désynchronisés)")
+    return total
+
+
 def sync_all_phases(db: Session, project_id: int) -> int:
     count = 0
+    synced_sources: set = set()
     for phase, directory in PHASE_DIRS.items():
         if not directory.exists():
             log.warning(f"Phase dir missing: {directory}")
@@ -624,5 +679,7 @@ def sync_all_phases(db: Session, project_id: int) -> int:
                 continue
             if sync_file(db, xlsx, project_id):
                 count += 1
+                synced_sources.add(str(xlsx))
+    _cleanup_orphaned_rows(db, project_id, synced_sources)
     log.info(f"Full sync: {count} files processed")
     return count

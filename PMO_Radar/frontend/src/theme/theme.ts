@@ -4,6 +4,8 @@ export const RAG_COLORS = {
   Vert:   "#16A34A",
   Orange: "#D97706",
   Rouge:  "#DC2626",
+  Jaune:  "#EAB308",
+  Blanc:  "#E2E8F0",
 };
 
 export const PHASE_COLORS: Record<string, string> = {

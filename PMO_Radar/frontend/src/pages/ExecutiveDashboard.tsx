@@ -106,25 +106,6 @@ export const ExecutiveDashboard: React.FC = () => {
           </Grid>
         ))}
       </Grid>
-
-      {/* Charts row */}
-      <Grid container spacing={2}>
-        <Grid item xs={12} md={5}>
-          <Paper sx={{ p: 3 }}>
-            <KPIRadarChart kpis={data.kpis} />
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={4}>
-          <Paper sx={{ p: 3 }}>
-            <PhasePieChart kpis={data.kpis} title="KPIs par phase" />
-          </Paper>
-        </Grid>
-        <Grid item xs={12} md={3}>
-          <Paper sx={{ p: 3, height: "100%" }}>
-            <RAGBarChart kpis={data.kpis} title="Performance KPIs" />
-          </Paper>
-        </Grid>
-      </Grid>
     </Box>
   );
 };

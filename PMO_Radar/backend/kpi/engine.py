@@ -38,6 +38,49 @@ def _pct(num: int, den: int) -> float:
     return round(num / den * 100, 1) if den > 0 else 0.0
 
 
+def _parse_date(raw) -> "datetime | None":
+    if not raw:
+        return None
+    raw = str(raw).strip()
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(raw, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def _has_overdue_task(tasks) -> bool:
+    """True si une tâche non 'Terminé' a une Date fin déjà passée."""
+    today = datetime.utcnow()
+    for t in tasks:
+        if (t.statut or "").strip() == "Terminé":
+            continue
+        end = _parse_date(t.date_fin)
+        if end and end < today:
+            return True
+    return False
+
+
+def _rag_planning_adherence(pct: float, has_overdue: bool) -> str:
+    """
+    Règle dédiée à Planning Adherence (pas la grille générique _rag/KPI_THRESHOLDS) :
+      <75%  + date dépassée      -> Rouge
+      <75%  + date respectée     -> Blanc
+      >90%  + date respectée     -> Vert
+      >75%  + date respectée     -> Jaune   (75% < pct <= 90%)
+      tout le reste (ex: >=75% mais en retard, ou pile 75%) -> Blanc par défaut
+    """
+    if pct < 75:
+        return "Rouge" if has_overdue else "Blanc"
+    if not has_overdue:
+        if pct > 90:
+            return "Vert"
+        if pct > 75:
+            return "Jaune"
+    return "Blanc"
+
+
 def _snap(project_id, phase, kpi_id, name, category, value, unit="%"):
     return KPISnapshot(
         project_id=project_id, phase=phase, kpi_id=kpi_id,
@@ -52,8 +95,13 @@ def _kpi_prepare(db: Session, project_id: int) -> List[KPISnapshot]:
     tasks = db.query(MacroPlanning).filter(MacroPlanning.project_id == project_id).all()
     if tasks:
         done = sum(1 for t in tasks if (t.statut or "").strip() == "Terminé")
-        snaps.append(_snap(project_id, "PREPARE", "planning_adherence",
-                           "Planning Adherence", "Planning", _pct(done, len(tasks))))
+        pct = _pct(done, len(tasks))
+        rag = _rag_planning_adherence(pct, _has_overdue_task(tasks))
+        snaps.append(KPISnapshot(
+            project_id=project_id, phase="PREPARE", kpi_id="planning_adherence",
+            kpi_name="Planning Adherence", category="Planning", value=pct,
+            unit="%", rag=rag, computed_at=datetime.utcnow(),
+        ))
     charges = db.query(PlanDeCharge).filter(PlanDeCharge.project_id == project_id).all()
     if charges:
         planned = sum(c.charge_planifiee_jh or 0 for c in charges)
