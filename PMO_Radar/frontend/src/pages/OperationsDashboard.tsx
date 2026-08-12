@@ -39,9 +39,9 @@ export const OperationsDashboard: React.FC = () => {
 
   const runKpis = kpis.filter(k => ["sla_compliance","user_adoption","ci_delivery_rate"].includes(k.kpi_id));
 
-  const byModule = tickets.reduce<Record<string, number>>((a, t: any) => {
+  const byModule = tickets.reduce((a: Record<string, number>, t: any) => {
     const m = t.module || "?"; a[m] = (a[m] || 0) + 1; return a;
-  }, {});
+  }, {} as Record<string, number>);
   const moduleData = Object.entries(byModule).map(([module, count]) => ({ module, count }));
 
   return (

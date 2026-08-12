@@ -119,6 +119,122 @@ def parse_master_plan(db: Session, path: Path, project_id: int):
                          charge_planifiee_jh=_safe_float(r.get("Charge planifiée (j/h)")),
                          charge_reelle_jh=_safe_float(r.get("Charge réelle (j/h)")))
             for _, r in df.iterrows()], src)
+    # ── Project Plan timeline sheet ───────────────────────────────────────────
+    parse_project_plan_timeline(db, path, project_id)
+
+
+def parse_project_plan_timeline(db: Session, path: Path, project_id: int):
+    """
+    Parse the 'project plan' sheet from 02_Master_Project_Plan.xlsx.
+    Structure:
+      Col 0 : task/phase/site name
+      Col 1 : Inetum
+      Col 2 : Coficab
+      Col 3 : Start date
+      Col 4 : End date
+      Col 5 : Progress (0-1 float)
+    Rows without Col3/Col4 are headers/empty. Site rows (e.g. COFICAB EGYPT)
+    have no start/end date. Phase rows (e.g. Project Preparation) have no
+    progress. Task rows have all fields.
+    """
+    from backend.models.base_models import TimelinePhase, TimelineTask
+
+    try:
+        raw = pd.read_excel(path, sheet_name="project plan", header=0, dtype=str)
+    except Exception as e:
+        log.warning(f"Cannot read project plan sheet: {e}")
+        return
+
+    PHASE_NAMES = {
+        "Project Preparation", "Fit to Coremodel",
+        "Realize", "Deploy", "Go-live", "Hypercare and Guaranty",
+    }
+    SITE_NAMES = {
+        "COFICAB EGYPT", "COFICAB INDIA", "COFICAB KENITRA",
+        "COFICAB MA & INT", "COFICAB MAROCCO TANGIER",
+    }
+
+    src = str(path)
+
+    # Delete existing timeline data for this project/file
+    db.query(TimelinePhase).filter(
+        TimelinePhase.project_id == project_id,
+        TimelinePhase.source_file == src,
+    ).delete(synchronize_session=False)
+    db.query(TimelineTask).filter(
+        TimelineTask.project_id == project_id,
+        TimelineTask.source_file == src,
+    ).delete(synchronize_session=False)
+    db.flush()
+
+    current_site: str | None = None
+    current_phase: str | None = None
+    phase_rows: list = []
+    task_rows: list = []
+
+    def _fmt_date(raw_val: str | None) -> str | None:
+        if not raw_val or raw_val in ("nan", "None", "NaT", ""):
+            return None
+        # Remove time part if present
+        s = raw_val.split(" ")[0]
+        return s
+
+    for _, row in raw.iterrows():
+        name  = _safe_str(row.iloc[0])
+        start = _fmt_date(_safe_str(row.iloc[3]))
+        end   = _fmt_date(_safe_str(row.iloc[4]))
+        prog_raw = _safe_str(row.iloc[5])
+        prog: float | None = None
+        try:
+            if prog_raw and prog_raw not in ("nan", ""):
+                prog = float(prog_raw)
+        except (ValueError, TypeError):
+            pass
+
+        if not name or name in ("nan", "NaN"):
+            continue
+
+        if name in SITE_NAMES:
+            current_site = name
+            current_phase = None
+            continue
+
+        if name in PHASE_NAMES and current_site:
+            current_phase = name
+            if start and end:
+                phase_rows.append(TimelinePhase(
+                    project_id=project_id,
+                    site=current_site,
+                    phase=name,
+                    start_date=start,
+                    end_date=end,
+                    progress=prog,
+                    source_file=src,
+                    synced_at=datetime.utcnow(),
+                ))
+            continue
+
+        # Task row — must have start + end + be under a known phase
+        if current_site and current_phase and start and end:
+            task_rows.append(TimelineTask(
+                project_id=project_id,
+                site=current_site,
+                phase=current_phase,
+                task_name=name,
+                start_date=start,
+                end_date=end,
+                progress=prog,
+                source_file=src,
+                synced_at=datetime.utcnow(),
+            ))
+
+    for obj in phase_rows + task_rows:
+        db.add(obj)
+    db.flush()
+    log.info(
+        f"Timeline synced: {len(phase_rows)} phases, "
+        f"{len(task_rows)} tasks from {path.name}"
+    )
 
 
 def parse_rid_log(db: Session, path: Path, project_id: int, phase: str):

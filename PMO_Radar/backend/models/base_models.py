@@ -458,6 +458,38 @@ class LessonLearned(Base):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# PROJECT TIMELINE — parsed from "project plan" sheet
+# ─────────────────────────────────────────────────────────────────────────────
+class TimelinePhase(Base):
+    """One phase row (Project Preparation, Fit to Coremodel, etc.) per site."""
+    __tablename__ = "timeline_phases"
+    id          = Column(Integer, primary_key=True, index=True)
+    project_id  = Column(Integer, ForeignKey("projects.id"))
+    site        = Column(String(200))          # e.g. COFICAB EGYPT
+    phase       = Column(String(200))          # e.g. Project Preparation
+    start_date  = Column(String(30))           # ISO or Excel raw
+    end_date    = Column(String(30))
+    progress    = Column(Float, nullable=True) # 0.0 – 1.0, null if not set
+    source_file = Column(String(500))
+    synced_at   = Column(DateTime, default=datetime.utcnow)
+
+
+class TimelineTask(Base):
+    """One task/deliverable row under a phase, per site."""
+    __tablename__ = "timeline_tasks"
+    id          = Column(Integer, primary_key=True, index=True)
+    project_id  = Column(Integer, ForeignKey("projects.id"))
+    site        = Column(String(200))
+    phase       = Column(String(200))
+    task_name   = Column(String(500))
+    start_date  = Column(String(30))
+    end_date    = Column(String(30))
+    progress    = Column(Float, nullable=True)
+    source_file = Column(String(500))
+    synced_at   = Column(DateTime, default=datetime.utcnow)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # KPI SNAPSHOTS — computed, never entered manually
 # ─────────────────────────────────────────────────────────────────────────────
 class KPISnapshot(Base):
@@ -484,14 +516,20 @@ class Alert(Base):
     id                = Column(Integer, primary_key=True, index=True)
     project_id        = Column(Integer, ForeignKey("projects.id"))
     phase             = Column(String(20))
-    kpi_id            = Column(String(100))
-    kpi_name          = Column(String(200))
+    # KPI alerts
+    kpi_id            = Column(String(100), nullable=True)
+    kpi_name          = Column(String(200), nullable=True)
     severity          = Column(String(10))
     message           = Column(Text)
     corrective_action = Column(Text)
     is_read           = Column(Boolean, default=False)
     created_at        = Column(DateTime, default=datetime.utcnow)
     resolved_at       = Column(DateTime, nullable=True)
+    # Deadline alert extra fields
+    alert_type        = Column(String(20), default="kpi")   # "kpi" | "deadline"
+    deadline_date     = Column(String(30), nullable=True)   # échéance brute du fichier Excel
+    responsible       = Column(String(200), nullable=True)  # responsable de la tâche
+    source_sheet      = Column(String(200), nullable=True)  # ex: "Macro-planning / 02_Master_Project_Plan.xlsx"
 
 
 # ─────────────────────────────────────────────────────────────────────────────

@@ -54,6 +54,37 @@ KPI_THRESHOLDS = {
     "deliverable_validation_rate": {"green": 80, "orange": 60},
     "ci_delivery_rate":       {"green": 70, "orange": 40},
     "programme_health_index": {"green": 75, "orange": 55},
+    # ── PSH — Project Schedule Health ────────────────────────────────────────
+    # SPI × 100 : ≥ 100% = dans les temps, ≥ 85% = léger retard, < 85% = retard
+    "project_schedule_health":    {"green": 95, "orange": 80},
+    # SPI par phase individuelle (même seuils)
+    "psh_project_preparation":    {"green": 95, "orange": 80},
+    "psh_fit_to_coremodel":       {"green": 95, "orange": 80},
+    "psh_realize":                {"green": 95, "orange": 80},
+    "psh_deploy":                 {"green": 95, "orange": 80},
+    "psh_go_live":                {"green": 95, "orange": 80},
+    "psh_hypercare_and_guaranty": {"green": 95, "orange": 80},
+    # ── KPIs RAID par phase ───────────────────────────────────────────────────
+    "risk_exposure_prepare":          {"green": 30, "orange": 60},
+    "risk_exposure_explore":          {"green": 30, "orange": 60},
+    "risk_exposure_realize":          {"green": 30, "orange": 60},
+    "risk_exposure_deploy":           {"green": 30, "orange": 60},
+    "open_critical_risks_prepare":    {"green": 0,  "orange": 2},
+    "open_critical_risks_explore":    {"green": 0,  "orange": 2},
+    "open_critical_risks_realize":    {"green": 0,  "orange": 2},
+    "open_critical_risks_deploy":     {"green": 0,  "orange": 2},
+    "issue_closure_rate_prepare":     {"green": 80, "orange": 60},
+    "issue_closure_rate_explore":     {"green": 80, "orange": 60},
+    "issue_closure_rate_realize":     {"green": 80, "orange": 60},
+    "issue_closure_rate_deploy":      {"green": 80, "orange": 60},
+    "action_closure_rate_prepare":    {"green": 80, "orange": 60},
+    "action_closure_rate_explore":    {"green": 80, "orange": 60},
+    "action_closure_rate_realize":    {"green": 80, "orange": 60},
+    "action_closure_rate_deploy":     {"green": 80, "orange": 60},
+    "decision_velocity_prepare":      {},
+    "decision_velocity_explore":      {},
+    "decision_velocity_realize":      {},
+    "decision_velocity_deploy":       {},
 }
 
 # ── Watchdog debounce (seconds) ───────────────────────────────────────────────

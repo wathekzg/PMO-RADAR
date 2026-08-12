@@ -40,14 +40,20 @@ class AlertOut(BaseModel):
     id: int
     project_id: int
     phase: Optional[str] = None
-    kpi_id: str
-    kpi_name: str
+    # KPI alerts
+    kpi_id: Optional[str] = None
+    kpi_name: Optional[str] = None
     severity: str
     message: str
     corrective_action: str
     is_read: bool
     created_at: datetime
     resolved_at: Optional[datetime] = None
+    # Deadline alert extra fields
+    alert_type: Optional[str] = "kpi"          # "kpi" | "deadline"
+    deadline_date: Optional[str] = None         # date brute depuis Excel
+    responsible: Optional[str] = None           # responsable de la tâche
+    source_sheet: Optional[str] = None          # source Excel
 
 
 class RisqueOut(BaseModel):
@@ -73,6 +79,31 @@ class IssueOut(BaseModel):
     responsable: Optional[str] = None
     date: Optional[str] = None
     statut: Optional[str] = None
+    criticite_go_live: Optional[str] = None
+
+
+class ActionPlanOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    phase: Optional[str] = None
+    rid_id: Optional[str] = None
+    action: Optional[str] = None
+    lie_a: Optional[str] = None
+    responsable: Optional[str] = None
+    echeance: Optional[str] = None
+    statut: Optional[str] = None
+
+
+class DecisionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    phase: Optional[str] = None
+    rid_id: Optional[str] = None
+    sujet: Optional[str] = None
+    decision_prise: Optional[str] = None
+    decideur: Optional[str] = None
+    date: Optional[str] = None
+    impact: Optional[str] = None
 
 
 class WorkshopOut(BaseModel):
@@ -146,6 +177,38 @@ class SyncResult(BaseModel):
     kpis_computed: int
     alerts_created: int
     message: str
+
+
+# ── Timeline ──────────────────────────────────────────────────────────────────
+
+class TimelineTaskOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    task_name: str
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    progress: Optional[float] = None   # 0.0 – 1.0
+
+
+class TimelinePhaseOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    site: str
+    phase: str
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    progress: Optional[float] = None   # phase-level average
+    tasks: List[TimelineTaskOut] = []
+
+
+class TimelineSiteOut(BaseModel):
+    site: str
+    phases: List[TimelinePhaseOut] = []
+
+
+class TimelineOut(BaseModel):
+    sites: List[str]
+    data: List[TimelineSiteOut]
 
 
 class DashboardSummary(BaseModel):

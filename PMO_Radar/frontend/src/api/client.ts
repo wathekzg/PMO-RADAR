@@ -65,6 +65,22 @@ export interface WRICEFItem {
   description?: string; developpeur?: string; statut?: string;
 }
 
+export interface Issue {
+  id: number; phase?: string; rid_id?: string; description?: string;
+  priorite?: string; responsable?: string; date?: string; statut?: string;
+  criticite_go_live?: string;
+}
+
+export interface ActionPlan {
+  id: number; phase?: string; rid_id?: string; action?: string;
+  lie_a?: string; responsable?: string; echeance?: string; statut?: string;
+}
+
+export interface Decision {
+  id: number; phase?: string; rid_id?: string; sujet?: string;
+  decision_prise?: string; decideur?: string; date?: string; impact?: string;
+}
+
 // ── API functions ─────────────────────────────────────────────────────────────
 
 const PID = 1;
@@ -78,6 +94,12 @@ export const fetchAlerts        = (unread_only = false): Promise<AlertItem[]> =>
 export const markAlertRead      = (id: number) => api.patch(`/alerts/${id}/read`);
 export const fetchRisks         = (phase?: string): Promise<Risk[]> =>
   api.get(`/projects/${PID}/risks`, { params: { phase } }).then(r => r.data);
+export const fetchIssues        = (phase?: string): Promise<Issue[]> =>
+  api.get(`/projects/${PID}/issues`, { params: { phase } }).then(r => r.data);
+export const fetchActions       = (phase?: string): Promise<ActionPlan[]> =>
+  api.get(`/projects/${PID}/actions`, { params: { phase } }).then(r => r.data);
+export const fetchDecisions     = (phase?: string): Promise<Decision[]> =>
+  api.get(`/projects/${PID}/decisions`, { params: { phase } }).then(r => r.data);
 export const fetchWorkshops     = (): Promise<Workshop[]> =>
   api.get(`/projects/${PID}/workshops`).then(r => r.data);
 export const fetchTests         = (phase?: string, test_type?: string): Promise<TestCase[]> =>
@@ -92,3 +114,36 @@ export const fetchTickets       = () =>
   api.get(`/projects/${PID}/tickets`).then(r => r.data);
 export const syncProject        = () =>
   api.post(`/projects/${PID}/sync`).then(r => r.data);
+
+// ── Timeline types ────────────────────────────────────────────────────────────
+
+export interface TimelineTask {
+  id: number;
+  task_name: string;
+  start_date?: string;
+  end_date?: string;
+  progress?: number;   // 0.0 – 1.0
+}
+
+export interface TimelinePhase {
+  id: number;
+  site: string;
+  phase: string;
+  start_date?: string;
+  end_date?: string;
+  progress?: number;
+  tasks: TimelineTask[];
+}
+
+export interface TimelineSite {
+  site: string;
+  phases: TimelinePhase[];
+}
+
+export interface TimelineData {
+  sites: string[];
+  data: TimelineSite[];
+}
+
+export const fetchTimeline = (): Promise<TimelineData> =>
+  api.get(`/projects/${PID}/timeline`).then(r => r.data);

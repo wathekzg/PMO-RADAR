@@ -36,9 +36,9 @@ export const PlanningDashboard: React.FC = () => {
   if (tl || kl) return <Box display="flex" justifyContent="center" mt={10}><CircularProgress /></Box>;
 
   const byStatus = Object.entries(
-    tasks.reduce<Record<string, number>>((a, t: any) => {
+    tasks.reduce((a: Record<string, number>, t: any) => {
       const s = t.statut || "Non démarré"; a[s] = (a[s] || 0) + 1; return a;
-    }, {})
+    }, {} as Record<string, number>)
   ).map(([name, value]) => ({ name, value }));
 
   const planningKpis = kpis.filter(k => ["planning_adherence","resource_utilization"].includes(k.kpi_id));

@@ -16,15 +16,19 @@ from backend.database.engine import get_db
 from backend.models.base_models import (
     Project, KPISnapshot, Alert, Risque, Issue,
     Workshop, FitGap, WRICEF, TestCase, MacroPlanning, SupportTicket,
+    TimelinePhase, TimelineTask,
 )
 from backend.api.schemas import (
     ProjectCreate, ProjectOut, KPIOut, AlertOut, RisqueOut, IssueOut,
     WorkshopOut, FitGapOut, WRICEFOut, TestCaseOut, MacroPlanningOut,
     SupportTicketOut, SyncResult, DashboardSummary,
+    TimelineOut, TimelineSiteOut, TimelinePhaseOut, TimelineTaskOut,
+    ActionPlanOut, DecisionOut,
 )
 from backend.excel.parser import sync_all_phases
 from backend.kpi.engine import recalculate_all_kpis
 from backend.alerts.engine import process_alerts
+from backend.alerts.deadline_engine import process_deadline_alerts
 from backend.services.watcher import subscribe_sse, unsubscribe_sse
 
 router = APIRouter()
@@ -60,13 +64,27 @@ def sync_project(project_id: int, db: Session = Depends(get_db)):
     p = db.query(Project).filter(Project.id == project_id).first()
     if not p:
         raise HTTPException(404, "Project not found")
-    files  = sync_all_phases(db, project_id)
-    kpis   = recalculate_all_kpis(db, project_id)
-    alerts = process_alerts(db, kpis, project_id)
+    files    = sync_all_phases(db, project_id)
+    kpis     = recalculate_all_kpis(db, project_id)
+    alerts   = process_alerts(db, kpis, project_id)
+    d_alerts = process_deadline_alerts(db, project_id)
     db.commit()
-    return SyncResult(files_synced=files, kpis_computed=len(kpis),
-                      alerts_created=len(alerts),
-                      message="Synchronisation complète effectuée avec succès.")
+    return SyncResult(
+        files_synced=files,
+        kpis_computed=len(kpis),
+        alerts_created=len(alerts) + len(d_alerts),
+        message=f"Sync complet : {len(alerts)} alertes KPI + {len(d_alerts)} rappels d'échéance.",
+    )
+
+
+@router.post("/projects/{project_id}/check-deadlines")
+def check_deadlines(project_id: int, db: Session = Depends(get_db)):
+    """Déclenche manuellement la vérification des échéances sans re-sync Excel."""
+    p = db.query(Project).filter(Project.id == project_id).first()
+    if not p:
+        raise HTTPException(404, "Project not found")
+    new_alerts = process_deadline_alerts(db, project_id)
+    return {"deadline_alerts_created": len(new_alerts)}
 
 
 # ── KPIs ──────────────────────────────────────────────────────────────────────
@@ -163,6 +181,26 @@ def get_issues(project_id: int, phase: Optional[str] = Query(None),
     return q.all()
 
 
+@router.get("/projects/{project_id}/actions", response_model=List[ActionPlanOut])
+def get_actions(project_id: int, phase: Optional[str] = Query(None),
+                db: Session = Depends(get_db)):
+    from backend.models.base_models import ActionPlan
+    q = db.query(ActionPlan).filter(ActionPlan.project_id == project_id)
+    if phase:
+        q = q.filter(ActionPlan.phase == phase.upper())
+    return q.all()
+
+
+@router.get("/projects/{project_id}/decisions", response_model=List[DecisionOut])
+def get_decisions(project_id: int, phase: Optional[str] = Query(None),
+                  db: Session = Depends(get_db)):
+    from backend.models.base_models import Decision
+    q = db.query(Decision).filter(Decision.project_id == project_id)
+    if phase:
+        q = q.filter(Decision.phase == phase.upper())
+    return q.all()
+
+
 # ── Planning ──────────────────────────────────────────────────────────────────
 
 @router.get("/projects/{project_id}/planning", response_model=List[MacroPlanningOut])
@@ -170,6 +208,73 @@ def get_planning(project_id: int, db: Session = Depends(get_db)):
     return db.query(MacroPlanning).filter(
         MacroPlanning.project_id == project_id
     ).order_by(MacroPlanning.date_debut).all()
+
+
+# ── Project Timeline ──────────────────────────────────────────────────────────
+
+@router.get("/projects/{project_id}/timeline", response_model=TimelineOut)
+def get_timeline(project_id: int, db: Session = Depends(get_db)):
+    """
+    Returns the project timeline grouped by site then phase with tasks.
+    Computed from the 'project plan' sheet of 02_Master_Project_Plan.xlsx.
+    """
+    phases = (
+        db.query(TimelinePhase)
+        .filter(TimelinePhase.project_id == project_id)
+        .order_by(TimelinePhase.site, TimelinePhase.start_date)
+        .all()
+    )
+    tasks = (
+        db.query(TimelineTask)
+        .filter(TimelineTask.project_id == project_id)
+        .order_by(TimelineTask.site, TimelineTask.phase, TimelineTask.start_date)
+        .all()
+    )
+
+    # Index tasks by (site, phase)
+    from collections import defaultdict
+    task_map: dict = defaultdict(list)
+    for t in tasks:
+        task_map[(t.site, t.phase)].append(TimelineTaskOut.model_validate(t))
+
+    # Build site → phases structure
+    site_map: dict = {}
+    for ph in phases:
+        if ph.site not in site_map:
+            site_map[ph.site] = {}
+        ph_out = TimelinePhaseOut(
+            id=ph.id,
+            site=ph.site,
+            phase=ph.phase,
+            start_date=ph.start_date,
+            end_date=ph.end_date,
+            progress=ph.progress,
+            tasks=task_map.get((ph.site, ph.phase), []),
+        )
+        # Keep first occurrence per phase per site (dedup)
+        if ph.phase not in site_map[ph.site]:
+            site_map[ph.site][ph.phase] = ph_out
+
+    ordered_phases = [
+        "Project Preparation", "Fit to Coremodel",
+        "Realize", "Deploy", "Go-live", "Hypercare and Guaranty",
+    ]
+
+    sites_out: list[TimelineSiteOut] = []
+    for site, phases_dict in site_map.items():
+        sorted_phases = sorted(
+            phases_dict.values(),
+            key=lambda p: ordered_phases.index(p.phase)
+            if p.phase in ordered_phases else 99,
+        )
+        sites_out.append(TimelineSiteOut(site=site, phases=sorted_phases))
+
+    sites_out.sort(key=lambda s: s.site)
+
+    return TimelineOut(
+        sites=[s.site for s in sites_out],
+        data=sites_out,
+    )
 
 
 # ── Workshops ─────────────────────────────────────────────────────────────────
