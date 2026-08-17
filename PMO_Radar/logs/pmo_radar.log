@@ -13547,3 +13547,398 @@ sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) database is locked
 2026-08-12 14:15:51,723 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
 2026-08-12 14:15:52,227 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
 2026-08-12 14:15:52,233 [INFO] backend.services.watcher: Sync + KPI done for 04_Data_Migration_Workbook_Explore.xlsx
+2026-08-13 15:44:27,306 [INFO] backend.main: PMO Radar starting …
+2026-08-13 15:44:27,367 [INFO] backend.main: Database schema ready
+2026-08-13 15:44:27,413 [INFO] backend.main: Running initial Excel sync …
+2026-08-13 15:44:28,065 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 15:44:28,088 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 15:44:28,110 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 15:44:28,115 [INFO] backend.excel.parser: Synced: 01_Project_Management_Plan.xlsx
+2026-08-13 15:44:28,269 [INFO] backend.excel.parser: Synced 13 rows → macro_planning
+2026-08-13 15:44:28,314 [INFO] backend.excel.parser: Synced 6 rows → plan_de_charge
+2026-08-13 15:44:28,668 [INFO] backend.excel.parser: Timeline synced: 34 phases, 341 tasks from 02_Master_Project_Plan.xlsx
+2026-08-13 15:44:28,674 [INFO] backend.excel.parser: Synced: 02_Master_Project_Plan.xlsx
+2026-08-13 15:44:28,726 [INFO] backend.excel.parser: Synced 6 rows → risques
+2026-08-13 15:44:28,752 [INFO] backend.excel.parser: Synced 4 rows → issues
+2026-08-13 15:44:28,772 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 15:44:28,801 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 15:44:28,803 [INFO] backend.excel.parser: Synced: 03_RID_Log.xlsx
+2026-08-13 15:44:28,839 [INFO] backend.excel.parser: Synced 4 rows → indicateurs_qualite
+2026-08-13 15:44:28,870 [INFO] backend.excel.parser: Synced 4 rows → validation_livrables
+2026-08-13 15:44:28,881 [INFO] backend.excel.parser: Synced: 04_PAQSI.xlsx
+2026-08-13 15:44:28,917 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 15:44:28,939 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 15:44:28,968 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 15:44:28,971 [INFO] backend.excel.parser: Synced: Copie de 01_Project_Management_Plan.xlsx
+2026-08-13 15:44:29,048 [INFO] backend.excel.parser: Synced 6 rows → workshops
+2026-08-13 15:44:29,079 [INFO] backend.excel.parser: Synced 6 rows → workshop_presence
+2026-08-13 15:44:29,083 [INFO] backend.excel.parser: Synced: 01_Workshop_Management_Workbook.xlsx
+2026-08-13 15:44:29,135 [INFO] backend.excel.parser: Synced 6 rows → fit_gap
+2026-08-13 15:44:29,167 [INFO] backend.excel.parser: Synced 6 rows → wricef
+2026-08-13 15:44:29,169 [INFO] backend.excel.parser: Synced: 02_Fit_Gap_Register.xlsx
+2026-08-13 15:44:29,199 [INFO] backend.excel.parser: Synced 4 rows → deliverables
+2026-08-13 15:44:29,219 [INFO] backend.excel.parser: Synced 3 rows → deliverables
+2026-08-13 15:44:29,221 [INFO] backend.excel.parser: Synced: 03_Deliverable_Register.xlsx
+2026-08-13 15:44:29,249 [INFO] backend.excel.parser: Synced 5 rows → migration_objets
+2026-08-13 15:44:29,255 [WARNING] backend.excel.parser: Cannot read 04_Data_Migration_Workbook_Explore.xlsx!Chargements (Mock): Worksheet named 'Chargements (Mock)' not found
+2026-08-13 15:44:29,258 [INFO] backend.excel.parser: Synced: 04_Data_Migration_Workbook_Explore.xlsx
+2026-08-13 15:44:29,276 [INFO] backend.excel.parser: Synced 5 rows → parametrages
+2026-08-13 15:44:29,301 [INFO] backend.excel.parser: Synced 4 rows → wricef
+2026-08-13 15:44:29,335 [INFO] backend.excel.parser: Synced 3 rows → transport_logs
+2026-08-13 15:44:29,341 [INFO] backend.excel.parser: Synced: 01_Development_Configuration_Tracker.xlsx
+2026-08-13 15:44:29,401 [INFO] backend.excel.parser: Synced 4 rows → test_cases
+2026-08-13 15:44:29,423 [INFO] backend.excel.parser: Synced 3 rows → test_cases
+2026-08-13 15:44:29,435 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!UAT: Worksheet named 'UAT' not found
+2026-08-13 15:44:29,446 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!Régression: Worksheet named 'Régression' not found
+2026-08-13 15:44:29,476 [INFO] backend.excel.parser: Synced 2 rows → anomalies
+2026-08-13 15:44:29,482 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Realize.xlsx
+2026-08-13 15:44:29,495 [WARNING] backend.excel.parser: Cannot read 03_Data_Migration_Workbook_Realize.xlsx!Objets de migration: Worksheet named 'Objets de migration' not found
+2026-08-13 15:44:29,504 [INFO] backend.excel.parser: Synced 3 rows → migration_mocks
+2026-08-13 15:44:29,505 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Realize.xlsx
+2026-08-13 15:44:29,532 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 15:44:29,560 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 15:44:29,587 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 15:44:29,620 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 15:44:29,624 [INFO] backend.excel.parser: Synced: 05_RID_Log_Realize.xlsx
+2026-08-13 15:44:29,666 [INFO] backend.excel.parser: Synced 5 rows → cutover_tasks
+2026-08-13 15:44:29,691 [INFO] backend.excel.parser: Synced 4 rows → golive_checklist
+2026-08-13 15:44:29,695 [INFO] backend.excel.parser: Synced: 01_Deployment_Cutover_Workbook.xlsx
+2026-08-13 15:44:29,708 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests unitaires: Worksheet named 'Tests unitaires' not found
+2026-08-13 15:44:29,718 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests intégration: Worksheet named 'Tests intégration' not found
+2026-08-13 15:44:29,747 [INFO] backend.excel.parser: Synced 7 rows → test_cases
+2026-08-13 15:44:29,756 [INFO] backend.excel.parser: Synced 2 rows → test_cases
+2026-08-13 15:44:29,767 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies: Worksheet named 'Anomalies' not found
+2026-08-13 15:44:29,787 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies UAT: Worksheet named 'Anomalies UAT' not found
+2026-08-13 15:44:29,790 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Deploy.xlsx
+2026-08-13 15:44:29,847 [INFO] backend.excel.parser: Synced 4 rows → migration_objets
+2026-08-13 15:44:29,849 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Deploy.xlsx
+2026-08-13 15:44:29,871 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 15:44:29,881 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 15:44:29,892 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 15:44:29,913 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 15:44:29,915 [INFO] backend.excel.parser: Synced: 05_RID_Log_Deploy.xlsx
+2026-08-13 15:44:29,976 [INFO] backend.excel.parser: Synced 7 rows → support_tickets
+2026-08-13 15:44:30,007 [INFO] backend.excel.parser: Synced: 01_Hypercare_Support_Tracker.xlsx
+2026-08-13 15:44:30,058 [INFO] backend.excel.parser: Synced 3 rows → continuous_improvements
+2026-08-13 15:44:30,068 [INFO] backend.excel.parser: Synced: 02_Continuous_Improvement_Register.xlsx
+2026-08-13 15:44:30,134 [INFO] backend.excel.parser: Synced 4 rows → adoption_utilisateurs
+2026-08-13 15:44:30,136 [INFO] backend.excel.parser: Synced: 03_KPI_Operations_Dashboard.xlsx
+2026-08-13 15:44:30,193 [INFO] backend.excel.parser: Synced 5 rows → lessons_learned
+2026-08-13 15:44:30,197 [INFO] backend.excel.parser: Synced: 04_Knowledge_Base_Lessons_Learned.xlsx
+2026-08-13 15:44:30,197 [INFO] backend.excel.parser: Full sync: 21 files processed
+2026-08-13 15:44:30,292 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 15:44:30,306 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 15:44:30,649 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 15:44:30,653 [INFO] backend.main: Initial sync: 21 files, 40 KPIs, 29 KPI alerts
+2026-08-13 15:44:30,696 [INFO] backend.alerts.deadline_engine: Deadline alerts resolved (expired): 13
+2026-08-13 15:44:30,905 [INFO] backend.alerts.deadline_engine: Deadline alert engine: 13 new deadline alerts (from 14 candidates) for project 1
+2026-08-13 15:44:30,906 [INFO] backend.main: Scheduled deadline check: 13 new alerts
+2026-08-13 15:44:30,907 [INFO] backend.main: Initial deadline check complete
+2026-08-13 15:44:30,907 [INFO] backend.services.watcher: Watching PREPARE: C:\Users\wathe\Desktop\projectkiro\Prepare
+2026-08-13 15:44:30,907 [INFO] backend.services.watcher: Watching EXPLORE: C:\Users\wathe\Desktop\projectkiro\Explore
+2026-08-13 15:44:30,908 [INFO] backend.services.watcher: Watching REALIZE: C:\Users\wathe\Desktop\projectkiro\Realize
+2026-08-13 15:44:30,908 [INFO] backend.services.watcher: Watching DEPLOY: C:\Users\wathe\Desktop\projectkiro\Deploy
+2026-08-13 15:44:30,908 [INFO] backend.services.watcher: Watching RUN: C:\Users\wathe\Desktop\projectkiro\Run
+2026-08-13 15:44:30,910 [INFO] backend.services.watcher: ExcelWatcher started
+2026-08-13 15:44:37,279 [INFO] apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-08-13 15:44:37,282 [INFO] apscheduler.scheduler: Added job "Vérification quotidienne des échéances" to job store "default"
+2026-08-13 15:44:37,282 [INFO] apscheduler.scheduler: Scheduler started
+2026-08-13 15:44:37,283 [INFO] backend.main: APScheduler started — deadline check scheduled daily at 08:00 (Africa/Tunis)
+2026-08-13 16:07:43,623 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:07:43,674 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:07:43,756 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:07:43,773 [INFO] backend.excel.parser: Synced: 01_Project_Management_Plan.xlsx
+2026-08-13 16:07:43,863 [INFO] backend.excel.parser: Synced 13 rows → macro_planning
+2026-08-13 16:07:43,925 [INFO] backend.excel.parser: Synced 6 rows → plan_de_charge
+2026-08-13 16:07:44,586 [INFO] backend.excel.parser: Timeline synced: 34 phases, 341 tasks from 02_Master_Project_Plan.xlsx
+2026-08-13 16:07:44,594 [INFO] backend.excel.parser: Synced: 02_Master_Project_Plan.xlsx
+2026-08-13 16:07:44,628 [INFO] backend.excel.parser: Synced 6 rows → risques
+2026-08-13 16:07:44,696 [INFO] backend.excel.parser: Synced 4 rows → issues
+2026-08-13 16:07:44,752 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:07:44,801 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:07:44,805 [INFO] backend.excel.parser: Synced: 03_RID_Log.xlsx
+2026-08-13 16:07:44,845 [INFO] backend.excel.parser: Synced 4 rows → indicateurs_qualite
+2026-08-13 16:07:44,880 [INFO] backend.excel.parser: Synced 4 rows → validation_livrables
+2026-08-13 16:07:44,887 [INFO] backend.excel.parser: Synced: 04_PAQSI.xlsx
+2026-08-13 16:07:45,002 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:07:45,061 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:07:45,091 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:07:45,096 [INFO] backend.excel.parser: Synced: Copie de 01_Project_Management_Plan.xlsx
+2026-08-13 16:07:45,120 [INFO] backend.excel.parser: Synced 6 rows → workshops
+2026-08-13 16:07:45,143 [INFO] backend.excel.parser: Synced 6 rows → workshop_presence
+2026-08-13 16:07:45,146 [INFO] backend.excel.parser: Synced: 01_Workshop_Management_Workbook.xlsx
+2026-08-13 16:07:45,173 [INFO] backend.excel.parser: Synced 6 rows → fit_gap
+2026-08-13 16:07:45,209 [INFO] backend.excel.parser: Synced 6 rows → wricef
+2026-08-13 16:07:45,211 [INFO] backend.excel.parser: Synced: 02_Fit_Gap_Register.xlsx
+2026-08-13 16:07:45,226 [INFO] backend.excel.parser: Synced 4 rows → deliverables
+2026-08-13 16:07:45,242 [INFO] backend.excel.parser: Synced 3 rows → deliverables
+2026-08-13 16:07:45,245 [INFO] backend.excel.parser: Synced: 03_Deliverable_Register.xlsx
+2026-08-13 16:07:45,265 [INFO] backend.excel.parser: Synced 5 rows → migration_objets
+2026-08-13 16:07:45,279 [WARNING] backend.excel.parser: Cannot read 04_Data_Migration_Workbook_Explore.xlsx!Chargements (Mock): Worksheet named 'Chargements (Mock)' not found
+2026-08-13 16:07:45,284 [INFO] backend.excel.parser: Synced: 04_Data_Migration_Workbook_Explore.xlsx
+2026-08-13 16:07:45,304 [INFO] backend.excel.parser: Synced 5 rows → parametrages
+2026-08-13 16:07:45,321 [INFO] backend.excel.parser: Synced 4 rows → wricef
+2026-08-13 16:07:45,335 [INFO] backend.excel.parser: Synced 3 rows → transport_logs
+2026-08-13 16:07:45,338 [INFO] backend.excel.parser: Synced: 01_Development_Configuration_Tracker.xlsx
+2026-08-13 16:07:45,361 [INFO] backend.excel.parser: Synced 4 rows → test_cases
+2026-08-13 16:07:45,394 [INFO] backend.excel.parser: Synced 3 rows → test_cases
+2026-08-13 16:07:45,415 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!UAT: Worksheet named 'UAT' not found
+2026-08-13 16:07:45,436 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!Régression: Worksheet named 'Régression' not found
+2026-08-13 16:07:45,467 [INFO] backend.excel.parser: Synced 2 rows → anomalies
+2026-08-13 16:07:45,470 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Realize.xlsx
+2026-08-13 16:07:45,491 [WARNING] backend.excel.parser: Cannot read 03_Data_Migration_Workbook_Realize.xlsx!Objets de migration: Worksheet named 'Objets de migration' not found
+2026-08-13 16:07:45,528 [INFO] backend.excel.parser: Synced 3 rows → migration_mocks
+2026-08-13 16:07:45,532 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Realize.xlsx
+2026-08-13 16:07:45,576 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:07:45,620 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:07:45,660 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:07:45,710 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:07:45,718 [INFO] backend.excel.parser: Synced: 05_RID_Log_Realize.xlsx
+2026-08-13 16:07:45,769 [INFO] backend.excel.parser: Synced 5 rows → cutover_tasks
+2026-08-13 16:07:45,795 [INFO] backend.excel.parser: Synced 4 rows → golive_checklist
+2026-08-13 16:07:45,803 [INFO] backend.excel.parser: Synced: 01_Deployment_Cutover_Workbook.xlsx
+2026-08-13 16:07:45,817 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests unitaires: Worksheet named 'Tests unitaires' not found
+2026-08-13 16:07:45,834 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests intégration: Worksheet named 'Tests intégration' not found
+2026-08-13 16:07:45,867 [INFO] backend.excel.parser: Synced 7 rows → test_cases
+2026-08-13 16:07:45,896 [INFO] backend.excel.parser: Synced 2 rows → test_cases
+2026-08-13 16:07:45,918 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies: Worksheet named 'Anomalies' not found
+2026-08-13 16:07:45,935 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies UAT: Worksheet named 'Anomalies UAT' not found
+2026-08-13 16:07:45,942 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Deploy.xlsx
+2026-08-13 16:07:45,987 [INFO] backend.excel.parser: Synced 4 rows → migration_objets
+2026-08-13 16:07:45,990 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Deploy.xlsx
+2026-08-13 16:07:46,020 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:07:46,064 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:07:46,104 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:07:46,147 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:07:46,154 [INFO] backend.excel.parser: Synced: 05_RID_Log_Deploy.xlsx
+2026-08-13 16:07:46,194 [INFO] backend.excel.parser: Synced 7 rows → support_tickets
+2026-08-13 16:07:46,241 [INFO] backend.excel.parser: Synced: 01_Hypercare_Support_Tracker.xlsx
+2026-08-13 16:07:46,287 [INFO] backend.excel.parser: Synced 3 rows → continuous_improvements
+2026-08-13 16:07:46,291 [INFO] backend.excel.parser: Synced: 02_Continuous_Improvement_Register.xlsx
+2026-08-13 16:07:46,325 [INFO] backend.excel.parser: Synced 4 rows → adoption_utilisateurs
+2026-08-13 16:07:46,329 [INFO] backend.excel.parser: Synced: 03_KPI_Operations_Dashboard.xlsx
+2026-08-13 16:07:46,389 [INFO] backend.excel.parser: Synced 5 rows → lessons_learned
+2026-08-13 16:07:46,393 [INFO] backend.excel.parser: Synced: 04_Knowledge_Base_Lessons_Learned.xlsx
+2026-08-13 16:07:46,394 [INFO] backend.excel.parser: Full sync: 21 files processed
+2026-08-13 16:07:46,463 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:07:46,481 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:07:46,918 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:07:46,954 [INFO] backend.alerts.deadline_engine: Deadline alerts resolved (expired): 13
+2026-08-13 16:07:47,259 [INFO] backend.alerts.deadline_engine: Deadline alert engine: 13 new deadline alerts (from 14 candidates) for project 1
+2026-08-13 16:11:47,079 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:11:47,110 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:11:47,139 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:11:47,143 [INFO] backend.excel.parser: Synced: 01_Project_Management_Plan.xlsx
+2026-08-13 16:11:47,224 [INFO] backend.excel.parser: Synced 13 rows → macro_planning
+2026-08-13 16:11:47,292 [INFO] backend.excel.parser: Synced 6 rows → plan_de_charge
+2026-08-13 16:11:47,707 [INFO] backend.excel.parser: Timeline synced: 34 phases, 341 tasks from 02_Master_Project_Plan.xlsx
+2026-08-13 16:11:47,715 [INFO] backend.excel.parser: Synced: 02_Master_Project_Plan.xlsx
+2026-08-13 16:11:47,737 [INFO] backend.excel.parser: Synced 6 rows → risques
+2026-08-13 16:11:47,764 [INFO] backend.excel.parser: Synced 4 rows → issues
+2026-08-13 16:11:47,794 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:11:47,832 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:11:47,839 [INFO] backend.excel.parser: Synced: 03_RID_Log.xlsx
+2026-08-13 16:11:47,871 [INFO] backend.excel.parser: Synced 4 rows → indicateurs_qualite
+2026-08-13 16:11:47,949 [INFO] backend.excel.parser: Synced 4 rows → validation_livrables
+2026-08-13 16:11:47,953 [INFO] backend.excel.parser: Synced: 04_PAQSI.xlsx
+2026-08-13 16:11:47,980 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:11:48,012 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:11:48,052 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:11:48,059 [INFO] backend.excel.parser: Synced: Copie de 01_Project_Management_Plan.xlsx
+2026-08-13 16:11:48,099 [INFO] backend.excel.parser: Synced 6 rows → workshops
+2026-08-13 16:11:48,131 [INFO] backend.excel.parser: Synced 6 rows → workshop_presence
+2026-08-13 16:11:48,135 [INFO] backend.excel.parser: Synced: 01_Workshop_Management_Workbook.xlsx
+2026-08-13 16:11:48,184 [INFO] backend.excel.parser: Synced 6 rows → fit_gap
+2026-08-13 16:11:48,209 [INFO] backend.excel.parser: Synced 6 rows → wricef
+2026-08-13 16:11:48,215 [INFO] backend.excel.parser: Synced: 02_Fit_Gap_Register.xlsx
+2026-08-13 16:11:48,246 [INFO] backend.excel.parser: Synced 4 rows → deliverables
+2026-08-13 16:11:48,286 [INFO] backend.excel.parser: Synced 3 rows → deliverables
+2026-08-13 16:11:48,294 [INFO] backend.excel.parser: Synced: 03_Deliverable_Register.xlsx
+2026-08-13 16:11:48,347 [INFO] backend.excel.parser: Synced 5 rows → migration_objets
+2026-08-13 16:11:48,375 [WARNING] backend.excel.parser: Cannot read 04_Data_Migration_Workbook_Explore.xlsx!Chargements (Mock): Worksheet named 'Chargements (Mock)' not found
+2026-08-13 16:11:48,381 [INFO] backend.excel.parser: Synced: 04_Data_Migration_Workbook_Explore.xlsx
+2026-08-13 16:11:48,422 [INFO] backend.excel.parser: Synced 5 rows → parametrages
+2026-08-13 16:11:48,461 [INFO] backend.excel.parser: Synced 4 rows → wricef
+2026-08-13 16:11:48,495 [INFO] backend.excel.parser: Synced 3 rows → transport_logs
+2026-08-13 16:11:48,498 [INFO] backend.excel.parser: Synced: 01_Development_Configuration_Tracker.xlsx
+2026-08-13 16:11:48,535 [INFO] backend.excel.parser: Synced 4 rows → test_cases
+2026-08-13 16:11:48,569 [INFO] backend.excel.parser: Synced 3 rows → test_cases
+2026-08-13 16:11:48,591 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!UAT: Worksheet named 'UAT' not found
+2026-08-13 16:11:48,613 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!Régression: Worksheet named 'Régression' not found
+2026-08-13 16:11:48,643 [INFO] backend.excel.parser: Synced 2 rows → anomalies
+2026-08-13 16:11:48,650 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Realize.xlsx
+2026-08-13 16:11:48,670 [WARNING] backend.excel.parser: Cannot read 03_Data_Migration_Workbook_Realize.xlsx!Objets de migration: Worksheet named 'Objets de migration' not found
+2026-08-13 16:11:48,711 [INFO] backend.excel.parser: Synced 3 rows → migration_mocks
+2026-08-13 16:11:48,714 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Realize.xlsx
+2026-08-13 16:11:48,751 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:11:48,793 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:11:48,832 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:11:48,874 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:11:48,882 [INFO] backend.excel.parser: Synced: 05_RID_Log_Realize.xlsx
+2026-08-13 16:11:48,925 [INFO] backend.excel.parser: Synced 5 rows → cutover_tasks
+2026-08-13 16:11:48,971 [INFO] backend.excel.parser: Synced 4 rows → golive_checklist
+2026-08-13 16:11:48,982 [INFO] backend.excel.parser: Synced: 01_Deployment_Cutover_Workbook.xlsx
+2026-08-13 16:11:49,002 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests unitaires: Worksheet named 'Tests unitaires' not found
+2026-08-13 16:11:49,021 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests intégration: Worksheet named 'Tests intégration' not found
+2026-08-13 16:11:49,057 [INFO] backend.excel.parser: Synced 7 rows → test_cases
+2026-08-13 16:11:49,091 [INFO] backend.excel.parser: Synced 2 rows → test_cases
+2026-08-13 16:11:49,110 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies: Worksheet named 'Anomalies' not found
+2026-08-13 16:11:49,128 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies UAT: Worksheet named 'Anomalies UAT' not found
+2026-08-13 16:11:49,134 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Deploy.xlsx
+2026-08-13 16:11:49,170 [INFO] backend.excel.parser: Synced 4 rows → migration_objets
+2026-08-13 16:11:49,173 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Deploy.xlsx
+2026-08-13 16:11:49,205 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:11:49,239 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:11:49,279 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:11:49,309 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:11:49,316 [INFO] backend.excel.parser: Synced: 05_RID_Log_Deploy.xlsx
+2026-08-13 16:11:49,355 [INFO] backend.excel.parser: Synced 7 rows → support_tickets
+2026-08-13 16:11:49,396 [INFO] backend.excel.parser: Synced: 01_Hypercare_Support_Tracker.xlsx
+2026-08-13 16:11:49,426 [INFO] backend.excel.parser: Synced 3 rows → continuous_improvements
+2026-08-13 16:11:49,431 [INFO] backend.excel.parser: Synced: 02_Continuous_Improvement_Register.xlsx
+2026-08-13 16:11:49,465 [INFO] backend.excel.parser: Synced 4 rows → adoption_utilisateurs
+2026-08-13 16:11:49,467 [INFO] backend.excel.parser: Synced: 03_KPI_Operations_Dashboard.xlsx
+2026-08-13 16:11:49,543 [INFO] backend.excel.parser: Synced 5 rows → lessons_learned
+2026-08-13 16:11:49,550 [INFO] backend.excel.parser: Synced: 04_Knowledge_Base_Lessons_Learned.xlsx
+2026-08-13 16:11:49,550 [INFO] backend.excel.parser: Full sync: 21 files processed
+2026-08-13 16:11:49,619 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:11:49,638 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:11:50,029 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:11:50,056 [INFO] backend.alerts.deadline_engine: Deadline alerts resolved (expired): 13
+2026-08-13 16:11:50,297 [INFO] backend.alerts.deadline_engine: Deadline alert engine: 13 new deadline alerts (from 14 candidates) for project 1
+2026-08-13 16:38:16,855 [INFO] backend.main: PMO Radar starting …
+2026-08-13 16:38:16,895 [INFO] backend.main: Database schema ready
+2026-08-13 16:38:16,911 [INFO] backend.main: Running initial Excel sync …
+2026-08-13 16:38:17,069 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:38:17,078 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:38:17,086 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:38:17,091 [INFO] backend.excel.parser: Synced: 01_Project_Management_Plan.xlsx
+2026-08-13 16:38:17,141 [INFO] backend.excel.parser: Synced 13 rows → macro_planning
+2026-08-13 16:38:17,156 [INFO] backend.excel.parser: Synced 6 rows → plan_de_charge
+2026-08-13 16:38:17,261 [INFO] backend.excel.parser: Timeline synced: 34 phases, 341 tasks from 02_Master_Project_Plan.xlsx
+2026-08-13 16:38:17,266 [INFO] backend.excel.parser: Synced: 02_Master_Project_Plan.xlsx
+2026-08-13 16:38:17,275 [INFO] backend.excel.parser: Synced 6 rows → risques
+2026-08-13 16:38:17,284 [INFO] backend.excel.parser: Synced 4 rows → issues
+2026-08-13 16:38:17,292 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:38:17,301 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:38:17,304 [INFO] backend.excel.parser: Synced: 03_RID_Log.xlsx
+2026-08-13 16:38:17,311 [INFO] backend.excel.parser: Synced 4 rows → indicateurs_qualite
+2026-08-13 16:38:17,319 [INFO] backend.excel.parser: Synced 4 rows → validation_livrables
+2026-08-13 16:38:17,322 [INFO] backend.excel.parser: Synced: 04_PAQSI.xlsx
+2026-08-13 16:38:17,333 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:38:17,340 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:38:17,349 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:38:17,351 [INFO] backend.excel.parser: Synced: Copie de 01_Project_Management_Plan.xlsx
+2026-08-13 16:38:17,360 [INFO] backend.excel.parser: Synced 6 rows → workshops
+2026-08-13 16:38:17,368 [INFO] backend.excel.parser: Synced 6 rows → workshop_presence
+2026-08-13 16:38:17,371 [INFO] backend.excel.parser: Synced: 01_Workshop_Management_Workbook.xlsx
+2026-08-13 16:38:17,378 [INFO] backend.excel.parser: Synced 6 rows → fit_gap
+2026-08-13 16:38:17,387 [INFO] backend.excel.parser: Synced 6 rows → wricef
+2026-08-13 16:38:17,388 [INFO] backend.excel.parser: Synced: 02_Fit_Gap_Register.xlsx
+2026-08-13 16:38:17,395 [INFO] backend.excel.parser: Synced 4 rows → deliverables
+2026-08-13 16:38:17,402 [INFO] backend.excel.parser: Synced 3 rows → deliverables
+2026-08-13 16:38:17,405 [INFO] backend.excel.parser: Synced: 03_Deliverable_Register.xlsx
+2026-08-13 16:38:17,412 [INFO] backend.excel.parser: Synced 5 rows → migration_objets
+2026-08-13 16:38:17,417 [WARNING] backend.excel.parser: Cannot read 04_Data_Migration_Workbook_Explore.xlsx!Chargements (Mock): Worksheet named 'Chargements (Mock)' not found
+2026-08-13 16:38:17,418 [INFO] backend.excel.parser: Synced: 04_Data_Migration_Workbook_Explore.xlsx
+2026-08-13 16:38:17,427 [INFO] backend.excel.parser: Synced 5 rows → parametrages
+2026-08-13 16:38:17,453 [INFO] backend.excel.parser: Synced 4 rows → wricef
+2026-08-13 16:38:17,462 [INFO] backend.excel.parser: Synced 3 rows → transport_logs
+2026-08-13 16:38:17,464 [INFO] backend.excel.parser: Synced: 01_Development_Configuration_Tracker.xlsx
+2026-08-13 16:38:17,479 [INFO] backend.excel.parser: Synced 4 rows → test_cases
+2026-08-13 16:38:17,493 [INFO] backend.excel.parser: Synced 3 rows → test_cases
+2026-08-13 16:38:17,506 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!UAT: Worksheet named 'UAT' not found
+2026-08-13 16:38:17,524 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Realize.xlsx!Régression: Worksheet named 'Régression' not found
+2026-08-13 16:38:17,543 [INFO] backend.excel.parser: Synced 2 rows → anomalies
+2026-08-13 16:38:17,546 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Realize.xlsx
+2026-08-13 16:38:17,550 [WARNING] backend.excel.parser: Cannot read 03_Data_Migration_Workbook_Realize.xlsx!Objets de migration: Worksheet named 'Objets de migration' not found
+2026-08-13 16:38:17,557 [INFO] backend.excel.parser: Synced 3 rows → migration_mocks
+2026-08-13 16:38:17,559 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Realize.xlsx
+2026-08-13 16:38:17,567 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:38:17,575 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:38:17,582 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:38:17,590 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:38:17,592 [INFO] backend.excel.parser: Synced: 05_RID_Log_Realize.xlsx
+2026-08-13 16:38:17,601 [INFO] backend.excel.parser: Synced 5 rows → cutover_tasks
+2026-08-13 16:38:17,609 [INFO] backend.excel.parser: Synced 4 rows → golive_checklist
+2026-08-13 16:38:17,611 [INFO] backend.excel.parser: Synced: 01_Deployment_Cutover_Workbook.xlsx
+2026-08-13 16:38:17,615 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests unitaires: Worksheet named 'Tests unitaires' not found
+2026-08-13 16:38:17,617 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Tests intégration: Worksheet named 'Tests intégration' not found
+2026-08-13 16:38:17,624 [INFO] backend.excel.parser: Synced 7 rows → test_cases
+2026-08-13 16:38:17,630 [INFO] backend.excel.parser: Synced 2 rows → test_cases
+2026-08-13 16:38:17,633 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies: Worksheet named 'Anomalies' not found
+2026-08-13 16:38:17,636 [WARNING] backend.excel.parser: Cannot read 02_Test_Management_Workbook_Deploy.xlsx!Anomalies UAT: Worksheet named 'Anomalies UAT' not found
+2026-08-13 16:38:17,639 [INFO] backend.excel.parser: Synced: 02_Test_Management_Workbook_Deploy.xlsx
+2026-08-13 16:38:17,645 [INFO] backend.excel.parser: Synced 4 rows → migration_objets
+2026-08-13 16:38:17,647 [INFO] backend.excel.parser: Synced: 03_Data_Migration_Workbook_Deploy.xlsx
+2026-08-13 16:38:17,654 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:38:17,661 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:38:17,668 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:38:17,676 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:38:17,678 [INFO] backend.excel.parser: Synced: 05_RID_Log_Deploy.xlsx
+2026-08-13 16:38:17,688 [INFO] backend.excel.parser: Synced 7 rows → support_tickets
+2026-08-13 16:38:17,698 [INFO] backend.excel.parser: Synced: 01_Hypercare_Support_Tracker.xlsx
+2026-08-13 16:38:17,707 [INFO] backend.excel.parser: Synced 3 rows → continuous_improvements
+2026-08-13 16:38:17,708 [INFO] backend.excel.parser: Synced: 02_Continuous_Improvement_Register.xlsx
+2026-08-13 16:38:17,715 [INFO] backend.excel.parser: Synced 4 rows → adoption_utilisateurs
+2026-08-13 16:38:17,718 [INFO] backend.excel.parser: Synced: 03_KPI_Operations_Dashboard.xlsx
+2026-08-13 16:38:17,729 [INFO] backend.excel.parser: Synced 5 rows → lessons_learned
+2026-08-13 16:38:17,731 [INFO] backend.excel.parser: Synced: 04_Knowledge_Base_Lessons_Learned.xlsx
+2026-08-13 16:38:17,731 [INFO] backend.excel.parser: Full sync: 21 files processed
+2026-08-13 16:38:17,760 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:38:17,765 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:38:17,875 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:38:17,985 [INFO] backend.main: Initial sync: 21 files, 40 KPIs, 29 KPI alerts
+2026-08-13 16:38:18,000 [INFO] backend.alerts.deadline_engine: Deadline alerts resolved (expired): 13
+2026-08-13 16:38:18,079 [INFO] backend.alerts.deadline_engine: Deadline alert engine: 13 new deadline alerts (from 14 candidates) for project 1
+2026-08-13 16:38:18,079 [INFO] backend.main: Scheduled deadline check: 13 new alerts
+2026-08-13 16:38:18,079 [INFO] backend.main: Initial deadline check complete
+2026-08-13 16:38:18,080 [INFO] backend.services.watcher: Watching PREPARE: C:\Users\wathe\Desktop\projectkiro\Prepare
+2026-08-13 16:38:18,080 [INFO] backend.services.watcher: Watching EXPLORE: C:\Users\wathe\Desktop\projectkiro\Explore
+2026-08-13 16:38:18,080 [INFO] backend.services.watcher: Watching REALIZE: C:\Users\wathe\Desktop\projectkiro\Realize
+2026-08-13 16:38:18,080 [INFO] backend.services.watcher: Watching DEPLOY: C:\Users\wathe\Desktop\projectkiro\Deploy
+2026-08-13 16:38:18,080 [INFO] backend.services.watcher: Watching RUN: C:\Users\wathe\Desktop\projectkiro\Run
+2026-08-13 16:38:18,081 [INFO] backend.services.watcher: ExcelWatcher started
+2026-08-13 16:38:18,117 [INFO] apscheduler.scheduler: Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-08-13 16:38:18,119 [INFO] apscheduler.scheduler: Added job "Vérification quotidienne des échéances" to job store "default"
+2026-08-13 16:38:18,119 [INFO] apscheduler.scheduler: Scheduler started
+2026-08-13 16:38:18,119 [INFO] backend.main: APScheduler started — deadline check scheduled daily at 08:00 (Africa/Tunis)
+2026-08-13 16:51:30,981 [INFO] backend.services.watcher: File change detected: 02_Master_Project_Plan.xlsx
+2026-08-13 16:51:30,981 [INFO] backend.services.watcher: File change detected: 03_RID_Log.xlsx
+2026-08-13 16:51:31,002 [INFO] backend.services.watcher: File change detected: 05_Project_Dashboard_Prepare.xlsx
+2026-08-13 16:51:31,003 [INFO] backend.services.watcher: File change detected: 05_RID_Log_Realize.xlsx
+2026-08-13 16:51:31,047 [INFO] backend.services.watcher: File change detected: 01_Project_Management_Plan.xlsx
+2026-08-13 16:51:31,110 [INFO] backend.excel.parser: Synced 13 rows → macro_planning
+2026-08-13 16:51:31,226 [INFO] backend.excel.parser: Synced 6 rows → plan_de_charge
+2026-08-13 16:51:31,583 [INFO] backend.excel.parser: Timeline synced: 34 phases, 341 tasks from 02_Master_Project_Plan.xlsx
+2026-08-13 16:51:31,596 [INFO] backend.excel.parser: Synced: 02_Master_Project_Plan.xlsx
+2026-08-13 16:51:31,625 [INFO] backend.excel.parser: Synced 5 rows → gouvernance
+2026-08-13 16:51:31,679 [INFO] backend.excel.parser: Synced 6 rows → raci
+2026-08-13 16:51:31,717 [INFO] backend.excel.parser: Synced 7 rows → staffing
+2026-08-13 16:51:31,727 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:51:31,727 [INFO] backend.excel.parser: Synced: 01_Project_Management_Plan.xlsx
+2026-08-13 16:51:31,776 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:51:31,782 [INFO] backend.excel.parser: Synced 6 rows → risques
+2026-08-13 16:51:31,813 [INFO] backend.excel.parser: Synced 4 rows → issues
+2026-08-13 16:51:31,823 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:51:31,854 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:51:31,879 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:51:31,885 [INFO] backend.excel.parser: Synced: 03_RID_Log.xlsx
+2026-08-13 16:51:31,933 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:51:31,935 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:51:31,949 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:51:32,359 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:51:32,365 [INFO] backend.services.watcher: Sync + KPI done for 03_RID_Log.xlsx
+2026-08-13 16:51:32,803 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:51:32,810 [INFO] backend.services.watcher: Sync + KPI done for 01_Project_Management_Plan.xlsx
+2026-08-13 16:51:33,368 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:51:33,371 [INFO] backend.services.watcher: Sync + KPI done for 02_Master_Project_Plan.xlsx
+2026-08-13 16:51:33,429 [INFO] backend.excel.parser: Synced 4 rows → risques
+2026-08-13 16:51:33,458 [INFO] backend.excel.parser: Synced 3 rows → issues
+2026-08-13 16:51:33,485 [INFO] backend.excel.parser: Synced 3 rows → decisions
+2026-08-13 16:51:33,520 [INFO] backend.excel.parser: Synced 3 rows → action_plans
+2026-08-13 16:51:33,526 [INFO] backend.excel.parser: Synced: 05_RID_Log_Realize.xlsx
+2026-08-13 16:51:33,589 [INFO] backend.kpi.engine: PSH calculated: 78.0% (4 active phases, sites=['COFICAB EGYPT', 'COFICAB MAROCCO TANGIER', 'COFICAB MA & INT', 'COFICAB KENITRA', 'COFICAB INDIA'])
+2026-08-13 16:51:33,599 [INFO] backend.kpi.engine: KPIs recalculated: 40 computed
+2026-08-13 16:51:33,967 [INFO] backend.alerts.engine: Alert engine: 29 new alerts for project 1
+2026-08-13 16:51:33,972 [INFO] backend.services.watcher: Sync + KPI done for 05_RID_Log_Realize.xlsx
